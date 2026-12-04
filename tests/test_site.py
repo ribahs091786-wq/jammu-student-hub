@@ -52,7 +52,7 @@ class SiteStructure(unittest.TestCase):
     def test_sitemap_and_robots(self):
         sm = (SITE / "sitemap.xml").read_text()
         for p in PAGES:
-            if p.name not in ("404.html", "index.html"): self.assertIn(p.name, sm)
+            if p.name not in ("404.html", "index.html", "admin.html"): self.assertIn(p.name, sm)
         self.assertIn("Sitemap:", (SITE / "robots.txt").read_text())
 
     def test_no_ads_or_secrets(self):
@@ -119,7 +119,7 @@ class FirebaseRules(unittest.TestCase):
     def test_admin_reply_admin_only(self):
         self.assertIn("admins", self.r["submissions"]["$uid"]["$rid"]["admin_reply"][".validate"])
     def test_unknown_fields_rejected(self): self.assertIs(self.r["submissions"]["$uid"]["$rid"]["$other"][".validate"], False)
-    def test_public_reviews_admin_write_only(self): self.assertIn("admins", self.r["public"]["reviews"][".write"])
+    def test_public_reviews_admin_write_only(self): self.assertIn("admins", self.r["public"]["reviews"]["$rid"][".write"])
 
 
 class Workflow(unittest.TestCase):

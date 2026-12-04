@@ -1,5 +1,15 @@
 # Admin guide (everything from an Android phone)
 
+## 0. Review moderation and help requests (admin page)
+Once `firebase.apiKey` is set in `site/config.js`, open `/admin.html` on the site (it is not in the public menu).
+1. Sign in with the Email/Password admin account you created in the Firebase console.
+2. If it says "not an admin yet", copy the UID shown and add `/admins/<UID> = true` in Realtime Database, then reload.
+3. **Reviews** tab: *Approve & publish* copies the review to `/public/reviews`, where `contact.html` shows it. *Reject* keeps the record but never publishes it.
+4. **Help requests** tab: write a reply, then *Send reply & resolve*. The student sees it under "Your messages on this device". Delete only resolved requests.
+5. **Status** tab: confirms the database is reachable and how many reviews are published.
+
+The admin page only hides buttons; the real permission check is in the database rules. Nothing here works unless your UID is in `/admins`.
+
 ## 1. Switch a source on (one source at a time)
 Nothing is crawled until you do this. For each source in `data/registry/sources.json`:
 1. Actions tab -> **Check sources (manual)** -> Run. Open the run -> download the `source-checks` file. It reports whether the site opens and what its `robots.txt` says. It does **not** read the terms of use.

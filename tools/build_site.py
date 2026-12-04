@@ -34,7 +34,7 @@ STATIC = {
   doc("<p>Anyone can help through GitHub pull requests. Nothing reaches the live site without owner review.</p><ul><li><b>Suggest a source:</b> use <a href=\"report.html\">Report a Mistake</a> and choose “Suggest an official source”. Only official government or board sources are accepted.</li><li><b>Fix a record:</b> open a pull request that edits the record and explains the official source.</li><li>We respect robots.txt and website terms and never bypass CAPTCHA or logins.</li></ul>")),
  "guides":("Student Guides","Plain-language guides for JKBOSE students: finding syllabus, reading date sheets and checking notices.",
   doc("<h2>How to find the right syllabus</h2><p>Open <a href=\"syllabus.html\">Syllabus</a>, tap your class, then pick the subject. Check the academic year on the card: syllabus can change between sessions. Use the official link to read the full document.</p><h2>How to read a date sheet</h2><p>A date sheet lists each subject with its date and time. Match your class and subject codes, note reporting time, and check the notice date: a newer date sheet replaces an older one, which we mark as superseded.</p><h2>How to check a notice is genuine</h2><p>Look at the source and the label. “Verified official” means we fetched it from an official site. Anything else needs confirming on the board’s website before you act on it.</p><h2>Using previous papers well</h2><p>Solve a paper in exam time without looking at answers, then compare with the syllabus to find weak topics. Papers from the last three years show how questions are framed.</p>")),
- "contact":("Contact & Help","Get help with Jammu Student Hub or send feedback to the team.",'<p>Ask a question or leave a review. Replies from the admin appear under “Your requests”.</p><div id="fb" data-kind="support"></div>'),
+ "contact":("Contact & Help","Get help with Jammu Student Hub or send feedback to the team.",'<p>Ask a question or leave a review. Replies from the admin appear under “Your messages on this device”.</p><div id="fb" data-kind="support"></div><h2>Student reviews</h2><p class="m">Only reviews checked and approved by the admin are shown here.</p><div id="reviews"></div><script>if(window.initReviews)window.initReviews()</script>'),
  "report":("Report a Mistake","Report incorrect, outdated or missing information on Jammu Student Hub.",'<p>Tell us what is wrong and, if you can, where the correct information is published. We check against the official source.</p><div id="fb" data-kind="error_report"></div>'),
 }
 def nav(cur):
@@ -49,6 +49,67 @@ def page(slug, key, title, desc, body, scripts, hero=""):
     (S / f"{slug}.html").write_text(h, encoding="utf-8")
 def head(t, intro, crumb): return f'<div class="crumb"><a href="index.html">Home</a> / {crumb}</div><h1>{t}</h1><p class="m" style="font-size:16px;margin-bottom:16px">{intro}</p>'
 APPJS = '<script src="assets/js/app.js"></script>'
+
+ADMIN_BODY = '''
+<h1>Admin</h1>
+<p class="m">Moderation of student reviews, help requests and site content. This page is not linked from the public menu and is excluded from the sitemap.</p>
+<div id="amsg" class="m" role="status"></div>
+
+<section id="alogin" class="panel" style="margin-top:16px">
+<h2>Sign in</h2>
+<p class="m">Use the Email/Password admin account created in the Firebase console. No password is stored in this site.</p>
+<form id="aform">
+<label class="lbl" for="aemail">Email</label>
+<input class="in" id="aemail" type="email" autocomplete="username" required>
+<label class="lbl" for="apass" style="margin-top:14px">Password</label>
+<input class="in" id="apass" type="password" autocomplete="current-password" required>
+<p style="margin-top:14px"><button class="btn" type="submit">Sign in</button></p>
+</form>
+</section>
+
+<section id="aapp" hidden>
+<p class="m">Signed in as <b id="awho"></b> · UID <code id="auid"></code> <button class="btn" id="aout" type="button">Sign out</button></p>
+<div class="note" id="anotadmin" hidden><b>Not an admin yet.</b> Add this UID at <code>/admins/&lt;UID&gt;: true</code> in the Realtime Database, then reload.</div>
+<nav class="chips" aria-label="Admin sections">
+<a class="chip" href="#reviews" data-tab="reviews">Reviews</a>
+<a class="chip" href="#requests" data-tab="requests">Help requests</a>
+<a class="chip" href="#content" data-tab="content">Content</a>
+<a class="chip" href="#status" data-tab="status">Status</a>
+</nav>
+
+<div id="p-reviews">
+<h2>Reviews waiting for a decision</h2>
+<p class="m">Approve copies a review to <code>/public/reviews</code>, where the public site reads it. Reject keeps the record but never publishes it.</p>
+<div id="rv"></div>
+</div>
+
+<div id="p-requests" hidden>
+<h2>Help requests and reports</h2>
+<div id="sq"></div>
+</div>
+
+<div id="p-content" hidden>
+<h2>Site content</h2>
+<p class="m">Documents, schools, calendar entries and notices live under <code>/content</code>. Edit them in the Firebase console: this page does not write bulk content, to avoid accidental overwrites.</p>
+</div>
+
+<div id="p-status" hidden>
+<h2>System status</h2>
+<ul id="astat"></ul>
+</div>
+</section>
+'''
+
+def admin_page():
+    h = TPL
+    for k, v in dict(title="Admin", desc="Admin area for Jammu Student Hub moderation.",
+                     canonical=BASE + "admin.html", slug="admin", nav=nav(""), hero="",
+                     body=ADMIN_BODY, scripts=APPJS + '<script src="assets/js/admin.js"></script>',
+                     footnav="").items():
+        h = h.replace("{{" + k + "}}", v)
+    h = h.replace("<head>", '<head>\n<meta name="robots" content="noindex,nofollow">')
+    (S / "admin.html").write_text(h, encoding="utf-8")
+
 def main():
     slugs = ["index"]
     page("index", "home", "Official Education Information for Jammu Division Students",
@@ -58,7 +119,14 @@ def main():
         page(slug, key, title, desc, head(title.split(" — ")[0], intro, title.split(" — ")[0]) + '<div id="app"></div>', APPJS); slugs.append(slug)
     for slug, (title, desc, body) in STATIC.items():
         fb = 'id="fb"' in body
-        page(slug, slug, title, desc, head(title, "", title) + body, (APPJS + '<script src="assets/js/feedback.js"></script>') if fb else ""); slugs.append(slug)
+        has_reviews = 'id="reviews"' in body
+        sc = ""
+        if fb:
+            sc = APPJS + '<script src="assets/js/feedback.js"></script>'
+        if has_reviews:
+            sc += '<script src="assets/js/reviews.js"></script>'
+        page(slug, slug, title, desc, head(title, "", title) + body, sc); slugs.append(slug)
+    admin_page()
     (S / "404.html").write_text(TPL.replace("<head>","<head>\n<meta name=\"robots\" content=\"noindex\">").replace("{{title}}", "Page not found").replace("{{desc}}", "This page could not be found. Use the menu or search to find syllabus, papers, results and notices.").replace("{{canonical}}", BASE).replace("{{slug}}", "404").replace("{{nav}}", nav("")).replace("{{hero}}", "").replace("{{footnav}}", "").replace("{{scripts}}", "").replace("{{body}}", '<h1>Page not found</h1><p><a href="index.html">Go to the home page</a> or <a href="search.html">search</a>.</p>'), encoding="utf-8")
     urls = "".join(f"<url><loc>{BASE if s == 'index' else BASE + s + '.html'}</loc></url>" for s in slugs)
     (S / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")

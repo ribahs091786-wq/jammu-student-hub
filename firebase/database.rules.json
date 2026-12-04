@@ -6,17 +6,22 @@
       ".read": false,
       ".write": false
     },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
     "submissions": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
       "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
         "$rid": {
-          ".read": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
-          ".write": "auth != null && ((auth.uid === $uid && !data.exists() && newData.exists()) || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && ((auth.uid === $uid && !data.exists() && newData.exists() && newData.child('status').val() === 'new') || root.child('admins').child(auth.uid).val() === true)",
           ".validate": "newData.hasChildren(['type','message','created_at','status'])",
           "type": {
-            ".validate": "newData.isString() && (newData.val() === 'error_report' || newData.val() === 'support' || newData.val() === 'review' || newData.val() === 'source_suggestion')"
+            ".validate": "newData.isString() && newData.val().matches(/^(error_report|support|review|source_suggestion)$/)"
           },
           "record_id": {
-            ".validate": "newData.isString() && newData.val().length < 200"
+            ".validate": "newData.isString() && newData.val().length <= 200"
           },
           "message": {
             ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 1500"
@@ -27,6 +32,9 @@
           "contact": {
             ".validate": "newData.isString() && newData.val().length <= 120"
           },
+          "display_name": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
           "created_at": {
             ".validate": "newData.isNumber()"
           },
@@ -36,17 +44,77 @@
           "admin_reply": {
             ".validate": "newData.isString() && newData.val().length <= 1500 && root.child('admins').child(auth.uid).val() === true"
           },
+          "approved_at": {
+            ".validate": "newData.isNumber() && root.child('admins').child(auth.uid).val() === true"
+          },
+          "migrated_from": {
+            ".validate": "newData.isString() && newData.val().length <= 60 && root.child('admins').child(auth.uid).val() === true"
+          },
           "$other": {
             ".validate": false
           }
         }
-      },
-      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true"
+      }
     },
     "public": {
       "reviews": {
         ".read": true,
+        "$rid": {
+          ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+          ".validate": "newData.hasChildren(['rating','message','approved_at'])",
+          "rating": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5"
+          },
+          "message": {
+            ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 1500"
+          },
+          "display_name": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "approved_at": {
+            ".validate": "newData.isNumber()"
+          },
+          "source_submission": {
+            ".validate": "newData.isString() && newData.val().length <= 200"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "content": {
+      "documents": {
+        ".read": true,
         ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+      },
+      "schools": {
+        ".read": true,
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+      },
+      "calendar": {
+        ".read": true,
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+      },
+      "notices": {
+        ".read": true,
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+      }
+    },
+    "legacy": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": false,
+      "reviews": {
+        ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        ".write": false
+      },
+      "support": {
+        ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        ".write": false
+      },
+      "updates": {
+        ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        ".write": false
       }
     }
   }
