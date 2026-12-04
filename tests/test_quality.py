@@ -27,9 +27,16 @@ class ContrastTests(unittest.TestCase):
             self.assertGreaterEqual(contrast("#FFFFFF", var(bg)), 4.5, "white on " + bg)
 
     def test_brand_colours_match_the_brief(self):
-        self.assertEqual(var("navy").upper(), "#0B1F4B")
-        self.assertEqual(var("blue").upper(), "#2347C5")
+        # Theme changed on request (2026-12-04): deep teal + emerald replaces navy + royal blue.
+        self.assertEqual(var("navy").upper(), "#0B3B34")
+        self.assertEqual(var("blue").upper(), "#0E7C63")
         self.assertNotIn("prefers-color-scheme: dark", CSS)
+
+    def test_hero_is_visually_separated_from_the_page(self):
+        """The hero used to blend into the page. It must have its own gradient and curves."""
+        hero = CSS[CSS.index(".hero{"):CSS.index("}", CSS.index(".hero{")) + 1]
+        self.assertIn("linear-gradient", hero)
+        self.assertIn("border-radius", hero)
 
 
 class PageQualityTests(unittest.TestCase):
