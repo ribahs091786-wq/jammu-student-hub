@@ -43,7 +43,7 @@ class PageQualityTests(unittest.TestCase):
             self.assertRegex(h, r"<title>[^<]{10,}</title>", n)
             self.assertRegex(h, r'<meta name="description" content="[^"]{30,}"', n)
             self.assertIn('class="skip"', h, n)
-            self.assertIn('<nav aria-label="Main">', h, n)
+            self.assertIn('<a class="logo" href="index.html"', h, n)  # header keeps one way home
             self.assertIn('<main', h, n)
             if n != "404.html":
                 self.assertEqual(h.count("<h1"), 1, f"{n}: exactly one h1 expected")

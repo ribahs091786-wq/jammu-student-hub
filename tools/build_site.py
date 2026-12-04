@@ -39,7 +39,13 @@ STATIC = {
 }
 def nav(cur):
     return "".join(f'<a href="{s}.html"' + (' aria-current="page"' if s == cur else "") + f'>{t}</a>' for s, t in NAV)
-HERO = '''<section class="hero"><div class="w hg"><div><h1>Official education information for Jammu Division students</h1><p class="lead">Syllabus, previous papers, results, date sheets and notices for Classes 6–12, each with its source and verification status.</p><form class="sb" action="search.html" role="search"><input name="q" type="search" list="sug" placeholder="Search e.g. Class 10 Mathematics syllabus" aria-label="Search"><button class="btn" type="submit">Search</button></form><form class="qf" id="qf"><select id="hc" aria-label="Class"><option value="">Choose class</option>%s</select><select id="ht" aria-label="What you need"><option value="syllabus.html">Syllabus</option><option value="papers.html">Previous Papers</option><option value="results.html">Results</option><option value="date-sheets.html">Date Sheets</option><option value="notifications.html">Notifications</option></select><button class="btn" type="submit">Show documents</button></form></div><img src="assets/img/hero.svg" alt="Student with backpack and books in front of a school" width="320" height="240"></div></section>''' % "".join(f'<option value="{c}">Class {c}</option>' for c in range(6, 13))
+HERO = ('''<section class="hero"><div class="w hg"><div>
+<h1>Everything for your class, in one place</h1>
+<p class="lead">Syllabus, previous papers, results and date sheets for Classes 6 to 12. Free, and easy to use on any phone.</p>
+<form class="sb" action="search.html" role="search"><input name="q" type="search" list="sug" placeholder="Search, e.g. Class 10 Maths" aria-label="Search"><button class="btn" type="submit">Search</button></form>
+<p class="herohint">Or tap your class:</p>
+<div class="chips hero-chips">''' + "".join(f'<a class="chip" href="library.html?c={c}">Class {c}</a>' for c in range(6, 13)) + '''</div>
+</div><img src="assets/img/hero.svg" alt="Student with a backpack and books" width="320" height="240"></div></section>''')
 def page(slug, key, title, desc, body, scripts, hero=""):
     canon = BASE if slug == "index" else f"{BASE}{slug}.html"
     h = TPL
@@ -49,6 +55,35 @@ def page(slug, key, title, desc, body, scripts, hero=""):
     (S / f"{slug}.html").write_text(h, encoding="utf-8")
 def head(t, intro, crumb): return f'<div class="crumb"><a href="index.html">Home</a> / {crumb}</div><h1>{t}</h1><p class="m" style="font-size:16px;margin-bottom:16px">{intro}</p>'
 APPJS = '<script src="assets/js/app.js"></script>'
+
+# Home page cards are written into the HTML, not only drawn by app.js, so the
+# links exist for search engines and for anyone whose browser blocks scripts.
+HOME_TILES = [
+    ("Syllabus", "syllabus.html", "icon-syllabus", "Official course content, by class and subject."),
+    ("Previous Papers", "papers.html", "icon-question-papers", "Question papers from the last three years."),
+    ("Results", "results.html", "icon-results", "Result notices and gazettes."),
+    ("Date Sheets", "date-sheets.html", "icon-date-sheets", "Examination schedules."),
+    ("Notifications", "notifications.html", "icon-notifications", "Circulars and official announcements."),
+    ("Scholarships", "scholarships.html", "icon-scholarships", "Schemes and application notices."),
+    ("Holidays &amp; Calendar", "calendar.html", "icon-calendar", "Holidays, exams and academic dates."),
+    ("School Directory", "schools.html", "icon-school-finder", "Schools in 10 Jammu Division districts."),
+    ("PDF Library", "library.html", "icon-pdf-library", "Browse all available documents in one place."),
+]
+
+def home_body():
+    tiles = "".join(
+        f'<a class="tile" href="{href}"><img src="assets/img/{icon}.svg" alt="" width="44" height="44">'
+        f"<b>{label}</b><span>{desc}</span></a>"
+        for label, href, icon, desc in HOME_TILES
+    )
+    chips = "".join(f'<a class="chip" href="library.html?c={c}">Class {c}</a>' for c in range(6, 13))
+    return (
+        '<section class="sec"><div class="sh"><div><h2>What do you need?</h2><p>Tap a card below.</p></div></div>'
+        f'<div class="tiles">{tiles}</div></section>'
+        '<section class="sec"><div class="sh"><div><h2>Choose your class</h2>'
+        '<p>See everything for one class.</p></div></div>'
+        f'<div class="chips">{chips}</div></section>'
+    )
 
 ADMIN_BODY = '''
 <h1>Admin</h1>
@@ -114,7 +149,7 @@ def main():
     slugs = ["index"]
     page("index", "home", "Official Education Information for Jammu Division Students",
          "Find JKBOSE syllabus, previous papers, results, date sheets, notices, holidays, schools and scholarships for Classes 6–12, with sources shown.",
-         '<div id="app"></div>', APPJS, HERO)
+         '<div id="app">' + home_body() + '</div>', APPJS, HERO)
     for slug, (key, title, desc, intro) in DYN.items():
         page(slug, key, title, desc, head(title.split(" — ")[0], intro, title.split(" — ")[0]) + '<div id="app"></div>', APPJS); slugs.append(slug)
     for slug, (title, desc, body) in STATIC.items():

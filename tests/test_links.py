@@ -92,6 +92,31 @@ class LinkTests(unittest.TestCase):
             self.assertIn("https://ribahs091786-wq.github.io/jammu-student-hub/", text, page.name)
 
 
+class HomePageTests(unittest.TestCase):
+    """The home page is now the only navigation hub, so it must link everywhere."""
+
+    def test_home_links_to_every_section(self):
+        refs = parse(SITE / "index.html").refs
+        for target in ("syllabus.html", "papers.html", "results.html", "date-sheets.html",
+                       "notifications.html", "calendar.html", "schools.html", "scholarships.html",
+                       "library.html", "search.html"):
+            self.assertIn(target, refs, f"home page does not link to {target}")
+
+    def test_no_demo_banner_on_any_page(self):
+        for page in pages():
+            self.assertNotIn("DEMO DATA ON", page.read_text(encoding="utf-8"), page.name)
+
+    def test_no_top_navigation_menu(self):
+        for page in pages():
+            self.assertNotIn('aria-label="Main"', page.read_text(encoding="utf-8"), page.name)
+
+    def test_every_page_has_a_way_back_home(self):
+        for page in pages():
+            if page.name in ("index.html", "404.html"):
+                continue
+            self.assertIn("index.html", parse(page).refs, f"{page.name}: no link back home")
+
+
 class SeoTests(unittest.TestCase):
     def test_titles_and_descriptions(self):
         for page in pages():

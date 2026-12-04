@@ -72,3 +72,12 @@ footer{background:var(--navy);color:#C9D6F5;font-size:14px;padding:24px 0}footer
 
 .empty img{display:block;width:112px;height:112px;object-fit:contain;margin:0 auto 12px}.empty p{margin:6px auto 0;max-width:560px}
 .help-art{display:block;width:120px;height:120px;object-fit:contain;margin:0 auto 12px}
+
+/* Home hero: plain, big, readable on a small phone */
+.herohint{margin:18px 0 8px;color:#C9D6F5;font-weight:600}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px}
+.hero .chip{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.38);color:#fff;font-size:16px;min-height:48px;padding:10px 20px}
+.hero .chip:hover,.hero .chip:focus{background:#fff;color:var(--navy);border-color:#fff}
+.tile{min-height:156px;padding:18px}
+.tile b{font-size:17px}
+@media(min-width:800px){.tile{min-height:168px}}

@@ -11,7 +11,7 @@
      Project settings -> General -> Your apps -> Web app -> SDK setup and configuration.
    Until apiKey is filled, the forms fall back to the prefilled GitHub issue link. */
 window.SITE = {
-  demo: true,            // true = also show clearly-labelled DEMO records. Set false for launch.
+  demo: false,           // false = never show demo records. Turn on only for local previews.
   issuesUrl: "",         // e.g. https://github.com/USER/REPO/issues/new  (fallback for reports)
 
   firebase: {
