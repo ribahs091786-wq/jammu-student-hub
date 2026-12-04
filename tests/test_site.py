@@ -100,17 +100,11 @@ class JsBehaviour(unittest.TestCase):
     def test_empty_search_prompt(self): self.assertIn("Type what you are looking for", self.o["search_empty"])
     def test_schools_by_district(self): self.assertIn("3 schools", self.o["schools_jammu"])
     def test_calendar_shows_events(self): self.assertIn("Public holiday", self.o["calendar_dec"])
-    def test_home_shows_only_the_options(self):
-        """The home page is now cards and class buttons only - no text sections."""
-        home = self.o["home_demo"]
-        for gone in ["Latest notifications", "Upcoming exams", "Featured syllabus",
-                     "Previous papers", "Scholarship highlights", "Why you can trust"]:
-            self.assertNotIn(gone, home)
-        self.assertIn("What do you need?", home)
-        self.assertIn("Choose your class", home)
-        self.assertIn("PDF Library", home)
+    def test_home_has_all_sections(self):
+        for t in ["Latest notifications", "Upcoming exams", "Featured syllabus", "Previous papers", "Scholarship highlights", "Why you can trust"]:
+            self.assertIn(t, self.o["home_demo"])
     def test_real_data_empty_shows_honest_empty_states(self):
-        self.assertIn("What do you need?", self.o["home_real_empty"])
+        self.assertIn("Nothing here yet", self.o["home_real_empty"])
         self.assertIn("No official records have been published", self.o["syllabus_real_empty"])
     def test_all_browse_pages_render(self):
         for p in ["results", "dates", "notices", "scholarships", "library"]: self.assertIn("result", self.o["page_" + p])
