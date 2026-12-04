@@ -151,3 +151,32 @@ python -m unittest discover -s tests 124 tests, OK (1 skipped)
 ```
 
 The skipped test is the pre-existing optional one. No test here contacts Firebase.
+
+## 9. Follow-up fixes (review of commit 16fa8ef)
+
+Both were real defects, both are fixed, and neither was found by the earlier
+tests — so both now have regression tests.
+
+**a. The admin page could not confirm admin status.**
+`/admins` had `.read: false` at the top, while `admin.js` reads
+`/admins/<UID>.json`. The rule now adds `admins/$uid` with
+`.read: "auth != null && auth.uid === $uid"` and `.write: false`, plus a
+`isBoolean()` validation. A signed-in user can read **their own** entry and
+nothing else; reading the list, or someone else's entry, stays denied. Writing
+is still impossible from any client, so the allowlist can only be edited in the
+Firebase console.
+
+**b. Approving a migrated review without a rating sent `rating: 0`.**
+The old line was `rating: +x.rating || 0`, which the rules reject (1-5 only).
+`admin.js` now has `validRating()`, which returns `null` for anything that is not
+a whole number from 1 to 5. When a stored review has no rating, the card shows a
+1-5 picker and approval is refused with a clear message until the admin chooses
+one. The rule was **not** relaxed: `public/reviews/$rid/.validate` still requires
+`rating` and `rating/.validate` still enforces `>= 1` and `<= 5`.
+
+Tests added: `tests/admin_js_test.js` (10 checks, run under Node) and
+`tests/test_admin_js.py` (runs that file inside the Python suite), plus 8 new
+cases in `tests/test_firebase_rules.py`.
+
+Status: **CODE WRITTEN — NOT LIVE TESTED**. The rules still have not been run in
+the Rules Playground or Emulator, and no Firebase console action was taken.

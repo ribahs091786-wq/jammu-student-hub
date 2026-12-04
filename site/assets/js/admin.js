@@ -20,6 +20,23 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
+  /* A review rating must be an integer 1-5, because the database rules enforce it
+     on /public/reviews. Old migrated reviews may have no rating at all, so never
+     silently substitute 0: that would either fail validation or weaken it. */
+  function validRating(v) {
+    if (v === null || v === undefined || v === "") return null;
+    var n = Math.round(Number(v));
+    if (!isFinite(n) || n < 1 || n > 5) return null;
+    return n;
+  }
+  function ratingPicker(uid, rid) {
+    var opts = "";
+    for (var i = 5; i >= 1; i--) opts += "<option value=\"" + i + "\">" + i + " stars</option>";
+    return '<label class="lbl" for="rate-' + esc(uid) + "-" + esc(rid) + '">This review has no rating. Choose 1-5 before approving</label>' +
+      '<select class="in" id="rate-' + esc(uid) + "-" + esc(rid) + '" data-rate="' + esc(uid) + "/" + esc(rid) + '">' +
+      '<option value="">Choose a rating</option>' + opts + "</select>";
+  }
+
   function say(msg, bad) {
     var el = $("amsg");
     if (!el) return;
@@ -141,12 +158,14 @@
       box.innerHTML = rows.map(function (r) {
         var x = r.x;
         var st = x.status || "new";
+        var rating = validRating(x.rating);
         var actions = st === "new"
-          ? '<button class="btn" data-act="approve" data-uid="' + esc(r.uid) + '" data-rid="' + esc(r.rid) + '">Approve &amp; publish</button> ' +
+          ? (rating === null ? ratingPicker(r.uid, r.rid) + "<p>" : "<p>") +
+            '<button class="btn" data-act="approve" data-uid="' + esc(r.uid) + '" data-rid="' + esc(r.rid) + '">Approve &amp; publish</button> ' +
             '<button class="btn" data-act="reject" data-uid="' + esc(r.uid) + '" data-rid="' + esc(r.rid) + '">Reject</button>'
           : '<span class="m">' + esc(st) + "</span>";
         return '<div class="card" style="margin-bottom:10px">' +
-          '<span class="tag">' + (+x.rating || 0) + "/5 · " + esc(st) + "</span>" +
+          '<span class="tag">' + (rating === null ? "no rating" : rating + "/5") + " · " + esc(st) + "</span>" +
           "<p>" + esc(x.message) + "</p>" +
           '<p class="m">' + esc(x.display_name || "Anonymous") + " · " + esc(new Date(+x.created_at || 0).toLocaleString()) + "</p>" +
           "<p>" + actions + "</p></div>";
@@ -210,10 +229,20 @@
     if (a === "approve") {
       return api(base + ".json").then(function (x) {
         if (!x) throw new Error("Record not found.");
+
+        var rating = validRating(x.rating);
+        if (rating === null) {
+          var sel = document.querySelector('[data-rate="' + uid + "/" + rid + '"]');
+          rating = validRating(sel ? sel.value : null);
+        }
+        if (rating === null) {
+          throw new Error("This review has no rating. Choose 1-5 before approving it.");
+        }
+
         return api("/public/reviews/" + rid + ".json", {
           method: "PUT",
           body: JSON.stringify({
-            rating: +x.rating || 0,
+            rating: rating,
             message: String(x.message || ""),
             display_name: x.display_name || "Anonymous student",
             approved_at: Date.now(),
@@ -310,4 +339,7 @@
       });
     }
   });
+
+  /* Exposed for the regression tests in tests/admin_js_test.js. */
+  window.JSHAdmin = { validRating: validRating, ratingPicker: ratingPicker };
 })();

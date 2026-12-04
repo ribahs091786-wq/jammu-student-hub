@@ -7,12 +7,12 @@ not available here. Anything unverified is labelled as such in the docs.
 """
 import json
 import pathlib
-import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RULES = ROOT / "firebase" / "database.rules.json"
 CONFIG = ROOT / "site" / "config.js"
+ADMIN_JS = ROOT / "site" / "assets" / "js" / "admin.js"
 
 
 class RulesFileTests(unittest.TestCase):
@@ -25,10 +25,33 @@ class RulesFileTests(unittest.TestCase):
         self.assertIs(self.rules[".read"], False)
         self.assertIs(self.rules[".write"], False)
 
+    # --- admin allowlist -------------------------------------------------
+
     def test_admins_list_is_not_client_writable(self):
         admins = self.rules["admins"]
         self.assertIs(admins[".read"], False)
         self.assertIs(admins[".write"], False)
+
+    def test_admin_can_read_only_their_own_entry(self):
+        """Regression: admin.js reads /admins/<uid>.json to confirm admin status.
+        That read must work for the signed-in user, and only for themselves."""
+        own = self.rules["admins"]["$uid"][".read"]
+        self.assertIn("auth != null", own)
+        self.assertIn("auth.uid === $uid", own)
+
+    def test_admin_list_cannot_be_read_as_a_whole(self):
+        admins = self.rules["admins"]
+        self.assertIs(admins[".read"], False)
+        self.assertNotIn(".read", admins.get("$uid", {}).get("$other", {}))
+
+    def test_admin_entry_is_not_writable_from_a_client(self):
+        self.assertIs(self.rules["admins"]["$uid"][".write"], False)
+        self.assertIs(self.rules["admins"][".write"], False)
+
+    def test_admin_entry_must_be_boolean(self):
+        self.assertIn("isBoolean", self.rules["admins"]["$uid"][".validate"])
+
+    # --- public reviews --------------------------------------------------
 
     def test_public_reviews_are_readable(self):
         self.assertIs(self.rules["public"]["reviews"][".read"], True)
@@ -38,6 +61,15 @@ class RulesFileTests(unittest.TestCase):
         self.assertIn("root.child('admins')", rule)
         self.assertIn("auth != null", rule)
         self.assertNotEqual(rule.strip(), "true")
+
+    def test_published_review_rating_still_validated(self):
+        """The unrated-review fix must not weaken this rule."""
+        pub = self.rules["public"]["reviews"]["$rid"]
+        self.assertIn("rating", pub[".validate"])
+        self.assertIn(">= 1", pub["rating"][".validate"])
+        self.assertIn("<= 5", pub["rating"][".validate"])
+
+    # --- submissions -----------------------------------------------------
 
     def test_visitor_can_only_read_own_submissions(self):
         read = self.rules["submissions"]["$uid"][".read"]
@@ -60,6 +92,15 @@ class RulesFileTests(unittest.TestCase):
         other = self.rules["submissions"]["$uid"]["$rid"]["$other"][".validate"]
         self.assertIs(other, False)
 
+    def test_validation_limits_present(self):
+        msg = self.rules["submissions"]["$uid"]["$rid"]["message"][".validate"]
+        self.assertIn("1500", msg)
+        rating = self.rules["submissions"]["$uid"]["$rid"]["rating"][".validate"]
+        self.assertIn(">= 1", rating)
+        self.assertIn("<= 5", rating)
+
+    # --- legacy and general safety ---------------------------------------
+
     def test_legacy_paths_are_read_only(self):
         legacy = self.rules["legacy"]
         self.assertIs(legacy[".write"], False)
@@ -79,12 +120,26 @@ class RulesFileTests(unittest.TestCase):
         for word in ("password", "secret", "token"):
             self.assertNotIn(word, lowered)
 
-    def test_validation_limits_present(self):
-        msg = self.rules["submissions"]["$uid"]["$rid"]["message"][".validate"]
-        self.assertIn("1500", msg)
-        rating = self.rules["submissions"]["$uid"]["$rid"]["rating"][".validate"]
-        self.assertIn(">= 1", rating)
-        self.assertIn("<= 5", rating)
+
+class AdminScriptTests(unittest.TestCase):
+    """The admin page and the rules must agree with each other."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rules = json.loads(RULES.read_text(encoding="utf-8"))["rules"]
+        cls.js = ADMIN_JS.read_text(encoding="utf-8")
+
+    def test_admin_page_reads_its_own_admin_entry(self):
+        self.assertIn('"/admins/" + session.uid', self.js)
+        self.assertNotIn('"/admins.json"', self.js)
+        own = self.rules["admins"]["$uid"][".read"]
+        self.assertIn("auth.uid === $uid", own)
+
+    def test_admin_page_never_defaults_a_missing_rating_to_zero(self):
+        """Regression: approving an unrated migrated review must not send 0."""
+        self.assertNotIn("+x.rating || 0", self.js)
+        self.assertIn("validRating", self.js)
+        self.assertIn("This review has no rating", self.js)
 
 
 class ConfigTests(unittest.TestCase):
