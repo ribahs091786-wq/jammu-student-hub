@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="ttl" fill="none">
+<title id="ttl">PDF library</title>
+<desc>Stacked document sheets with a folded front page.</desc>
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect x="9" y="7" width="23" height="27" rx="3" fill="#D6E0F5" stroke="#0B1F4B" stroke-width="2.5"/>
+<rect x="13" y="10" width="23" height="27" rx="3" fill="#F5F8FF" stroke="#0B1F4B" stroke-width="2.5"/>
+<path d="M17 13 H31 L38 20 V41 H17 Z" fill="#FFFFFF" stroke="#0B1F4B" stroke-width="3"/>
+<path d="M31 13 L38 20 H31 Z" fill="#D6E0F5" stroke="#0B1F4B" stroke-width="2.5"/>
+<path d="M21.5 25 H33.5" stroke="#2347C5" stroke-width="2.4"/>
+<path d="M21.5 30 H33.5" stroke="#D6E0F5" stroke-width="2.4"/>
+<path d="M21.5 35 H29" stroke="#D6E0F5" stroke-width="2.4"/>
+</g>
+</svg>

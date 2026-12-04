@@ -1,0 +1,53 @@
+name: Scheduled data update
+# NOT yet run on GitHub. Harmless until a source is activated in data/registry/sources.json.
+# Repo setting needed: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+on:
+  schedule:
+    - cron: "30 22 * * *"   # once a day (UTC). Change here; do not run more often than needed.
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OCR and Python packages
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+          pip install -r requirements-crawler.txt
+      - name: Discover links (skips quietly if no active sources)
+        working-directory: crawler
+        continue-on-error: true
+        run: scrapy crawl registry
+      - name: Process, verify, publish
+        run: |
+          python -m pipeline.run_pipeline
+          python -m pipeline.publish_data
+          python tools/build_site.py
+      - name: Validate and test
+        run: |
+          python -m pipeline.validate_data
+          python -m unittest discover -s tests
+      - name: Open a pull request if data changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain data site)" ]; then echo "No changes."; exit 0; fi
+          BR="data-update-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add data site
+          git commit -m "Data update $(date -u +%F)"
+          git push origin "$BR"
+          gh pr create --base main --head "$BR" --title "Data update $(date -u +%F)" \
+            --body "Automatic update. Review data/review/queue.json and the changed records before merging. Nothing here is published until merged."

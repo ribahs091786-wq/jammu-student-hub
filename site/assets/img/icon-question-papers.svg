@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="ttl" fill="none">
+<title id="ttl">Question papers</title>
+<desc>Exam paper with a folded corner and a check mark.</desc>
+<g stroke="#0B1F4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 6 H29 L38 15 V42 H12 Z" fill="#FFFFFF"/>
+<path d="M29 6 L38 15 H29 Z" fill="#D6E0F5"/>
+<path d="M17.5 21.5 L21 25 L27.5 18" stroke="#2347C5"/>
+<path d="M17 30.5 H31" stroke="#D6E0F5"/>
+<path d="M17 35.5 H25" stroke="#D6E0F5"/>
+</g>
+</svg>

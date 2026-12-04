@@ -1,0 +1,12 @@
+# Progress checklist
+- [x] Stage 1 - Architecture, registries, schemas, validator
+- [x] Stage 2 - Frontend and design system (19 static pages, light navy/royal-blue theme)
+- [x] Stage 3 - Search and document interface (class/subject/year filters, suggestions, no-results state, three-year paper slots)
+- [x] Stage 4 - Source registry check tool and Scrapy spider (written; **not run against any real site**)
+- [x] Stage 5 - PDF extraction and OCR code (OCR output never auto-verified; PyMuPDF branch untested here)
+- [x] Stage 6 - Verification rules, duplicates, history, review queue (tested with fake downloads)
+- [x] Stage 7 - GitHub Actions (daily update via pull request, manual source check, Pages deploy, validation) - **never run on GitHub**
+- [x] Stage 8 - Firebase reviews/help/replies code and draft rules (**not tested against live Firebase**); API plan documented, not built
+- [x] Stage 9 - Tests, static accessibility/contrast checks, security review of rules (see docs/TEST_REPORT.md)
+- [x] Stage 10 - Android guides
+- [ ] Owner tasks: upload to GitHub, set Pages source, run workflows, check each source's terms, set `site_url`, supply final SVGs, set up Firebase, review privacy/terms text with a professional, `demo: false`, real data

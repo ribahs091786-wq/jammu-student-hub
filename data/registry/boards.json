@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "boards": [
+    {
+      "id": "jkbose",
+      "name": "Jammu and Kashmir State Board of School Education (JKBOSE)",
+      "short_name": "JKBOSE",
+      "country_id": "in",
+      "type": "state_board",
+      "status": "active",
+      "regions": [
+        "jammu-division",
+        "kashmir-division"
+      ]
+    },
+    {
+      "id": "cbse",
+      "name": "Central Board of Secondary Education (CBSE)",
+      "short_name": "CBSE",
+      "country_id": "in",
+      "type": "national_board",
+      "status": "planned",
+      "regions": []
+    }
+  ],
+  "planned_note": "India only. Expansion order: Kashmir Division, then CBSE, then other Indian state boards. No international or foreign boards are in scope. Planned boards are not active and have no sources."
+}

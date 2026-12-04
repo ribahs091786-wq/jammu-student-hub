@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="ttl" fill="none">
+<title id="ttl">Help and support</title>
+<desc>Friendly speech bubbles with a support headset.</desc>
+<g stroke="#0B1F4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 17 A9 9 0 0 1 15 8 H39 A9 9 0 0 1 48 17 V27 A9 9 0 0 1 39 36 H24 L14 44 V36 A9 9 0 0 1 6 27 Z" fill="#D6E0F5"/>
+<path d="M70 13 A9 9 0 0 1 79 4 H101 A9 9 0 0 1 110 13 V23 A9 9 0 0 1 101 32 H94 V40 L84 32 H79 A9 9 0 0 1 70 23 Z" fill="#FFFFFF"/>
+</g>
+<g fill="#2347C5">
+<circle cx="81" cy="18" r="3"/><circle cx="91" cy="18" r="3"/><circle cx="101" cy="18" r="3"/></g>
+<g stroke="#0B1F4B" stroke-width="3" stroke-linecap="round">
+<path d="M18 20 H36"/><path d="M18 27 H29"/>
+</g>
+<g stroke="#0B1F4B" stroke-width="6" stroke-linecap="round" fill="none">
+<path d="M34 64 V54 A26 26 0 0 1 86 54 V64"/>
+</g>
+<rect x="26" y="58" width="16" height="24" rx="8" fill="#2347C5" stroke="#0B1F4B" stroke-width="4"/>
+<rect x="78" y="58" width="16" height="24" rx="8" fill="#2347C5" stroke="#0B1F4B" stroke-width="4"/>
+<path d="M86 82 V86 A14 14 0 0 1 72 100 H68" stroke="#0B1F4B" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="63" cy="100" r="5" fill="#F59E0B" stroke="#0B1F4B" stroke-width="3"/>
+</svg>

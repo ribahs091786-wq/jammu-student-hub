@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="ttl" fill="none">
+<title id="ttl">Scholarships</title>
+<desc>Graduation cap above a scholarship certificate.</desc>
+<g stroke="#0B1F4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 18.5 V26 C15 28.8 33 28.8 33 26 V18.5" fill="#FFFFFF"/>
+<path d="M24 8 L41 15.5 L24 23 L7 15.5 Z" fill="#2347C5"/>
+<path d="M38.5 16.5 V24.5"/>
+<circle cx="38.5" cy="26.5" r="2.4" fill="#F59E0B" stroke-width="2"/>
+<rect x="10" y="30" width="28" height="13" rx="2.5" fill="#FFFFFF"/>
+<path d="M14 35 H26" stroke="#D6E0F5"/>
+<path d="M14 39 H22" stroke="#D6E0F5"/>
+<circle cx="31.5" cy="37" r="3.4" fill="#F59E0B" stroke-width="2"/>
+</g>
+</svg>

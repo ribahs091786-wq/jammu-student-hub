@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "document_types": [
+    {"id": "syllabus", "label": "Syllabus"},
+    {"id": "question_paper", "label": "Previous Question Paper"},
+    {"id": "model_paper", "label": "Model / Sample Paper"},
+    {"id": "result", "label": "Result"},
+    {"id": "date_sheet", "label": "Date Sheet"},
+    {"id": "notification", "label": "Notification / Circular"},
+    {"id": "holiday_calendar", "label": "Holidays and Academic Calendar"},
+    {"id": "textbook", "label": "Textbook"},
+    {"id": "scholarship", "label": "Scholarship / Scheme"},
+    {"id": "learning_resource", "label": "Learning Resource"},
+    {"id": "other_official", "label": "Other Official Document"}
+  ]
+}

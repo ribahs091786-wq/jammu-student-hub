@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Firebase support request / review (planned, Stage 8)",
+  "type": "object",
+  "required": ["type", "message", "created_at", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "type": {"type": "string", "enum": ["error_report", "support", "review", "source_suggestion"]},
+    "record_id": {"type": ["string", "null"]},
+    "message": {"type": "string", "minLength": 5, "maxLength": 1500},
+    "rating": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+    "contact": {"type": ["string", "null"], "maxLength": 120},
+    "created_at": {"type": "integer"},
+    "status": {"type": "string", "enum": ["new", "in_progress", "answered", "closed"]},
+    "admin_reply": {"type": ["string", "null"], "maxLength": 1500}
+  }
+}

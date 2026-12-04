@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "regions": [
+    {
+      "id": "jammu-division",
+      "name": "Jammu Division",
+      "board_id": "jkbose",
+      "status": "active",
+      "districts": [
+        {"id": "jammu", "name": "Jammu"},
+        {"id": "samba", "name": "Samba"},
+        {"id": "kathua", "name": "Kathua"},
+        {"id": "udhampur", "name": "Udhampur"},
+        {"id": "reasi", "name": "Reasi"},
+        {"id": "ramban", "name": "Ramban"},
+        {"id": "doda", "name": "Doda"},
+        {"id": "kishtwar", "name": "Kishtwar"},
+        {"id": "rajouri", "name": "Rajouri"},
+        {"id": "poonch", "name": "Poonch"}
+      ]
+    },
+    {
+      "id": "kashmir-division",
+      "name": "Kashmir Division",
+      "board_id": "jkbose",
+      "status": "planned",
+      "districts": []
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "platform_name": "Jammu Student Hub",
+  "initial_scope": {
+    "country_id": "in",
+    "board_id": "jkbose",
+    "region_id": "jammu-division",
+    "classes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "question_paper_years_window": 3,
+  "crawl": {
+    "schedule_cron_utc": "30 22 * * *",
+    "note": "Conservative default: once per day. Not active until Stage 7.",
+    "max_requests_per_second_per_domain": 0.5,
+    "respect_robots_txt": true,
+    "bypass_captcha_or_auth": false,
+    "max_retries": 2
+  },
+  "verification": {
+    "ocr_can_auto_verify": false,
+    "uncertain_can_auto_verify": false
+  },
+  "hosting": {
+    "frontend": "github-pages-static",
+    "automation": "github-actions",
+    "student_feedback_backend": "firebase-realtime-database (planned, Stage 8)"
+  },
+  "scope_policy": "India only. Expansion order: Kashmir Division, CBSE, other Indian state boards.",
+  "site_url": "https://ribahs091786-wq.github.io/jammu-student-hub/"
+}

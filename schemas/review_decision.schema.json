@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Human admin review decision",
+  "type": "object",
+  "required": ["record_id", "record_kind", "decision", "reviewer", "reviewed_at", "note"],
+  "additionalProperties": false,
+  "properties": {
+    "record_id": {"type": "string", "minLength": 3},
+    "record_kind": {"type": "string", "enum": ["document", "school", "source"]},
+    "decision": {"type": "string", "enum": ["approve_verified", "keep_not_fully_verified", "reject", "mark_superseded", "needs_more_info"]},
+    "reviewer": {"type": "string", "minLength": 2},
+    "reviewed_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"},
+    "note": {"type": "string", "minLength": 5}
+  }
+}

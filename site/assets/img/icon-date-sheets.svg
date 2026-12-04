@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="ttl" fill="none">
+<title id="ttl">Date sheets</title>
+<desc>Exam timetable clipboard with a grid and pencil.</desc>
+<g stroke="#0B1F4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="11" y="9" width="26" height="33" rx="4" fill="#FFFFFF"/>
+<rect x="18" y="5" width="12" height="7.5" rx="2.5" fill="#D6E0F5"/>
+<path d="M15 18 H33"/>
+<g stroke="#D6E0F5" stroke-width="2.4">
+<path d="M15 25 H33"/><path d="M15 32 H33"/><path d="M15 39 H33"/>
+<path d="M21 18 V39"/><path d="M28 18 V39"/>
+</g>
+<g transform="rotate(-45 35 36)">
+<rect x="31" y="24" width="8" height="22" rx="2" fill="#F59E0B"/>
+<path d="M31 24 L35 16 L39 24 Z" fill="#FFFFFF"/>
+</g>
+</g>
+</svg>

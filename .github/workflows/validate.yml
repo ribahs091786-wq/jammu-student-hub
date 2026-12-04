@@ -1,0 +1,23 @@
+name: Validate data and tests
+# Runs on every pull request and push to main. NOT yet run on GitHub (Stage 1).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build site pages
+        run: python tools/build_site.py
+      - name: Validate registry and records
+        run: python -m pipeline.validate_data
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v

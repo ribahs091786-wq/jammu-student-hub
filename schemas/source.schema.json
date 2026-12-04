@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Source registry entry",
+  "type": "object",
+  "required": ["id", "name", "base_url", "board_id", "region_ids", "organisation", "trust_level", "categories", "crawl_method", "active", "checks"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,60}$"},
+    "name": {"type": "string", "minLength": 2},
+    "base_url": {"type": "string", "pattern": "^https://"},
+    "board_id": {"type": "string"},
+    "region_ids": {"type": "array", "items": {"type": "string"}},
+    "organisation": {"type": "string"},
+    "trust_level": {"type": "string", "enum": ["official_primary", "official_secondary", "supplementary"]},
+    "categories": {"type": "array", "items": {"type": "string"}},
+    "crawl_method": {"type": "string", "enum": ["undecided", "scrapy", "crawl4ai", "official_download_only", "link_only", "manual"]},
+    "active": {"type": "boolean"},
+    "checks": {
+      "type": "object",
+      "required": ["accessibility_checked", "robots_checked", "terms_checked", "last_check_date"],
+      "additionalProperties": false,
+      "properties": {
+        "accessibility_checked": {"type": "boolean"},
+        "robots_checked": {"type": "boolean"},
+        "terms_checked": {"type": "boolean"},
+        "last_check_date": {"type": ["string", "null"]}
+      }
+    },
+    "notes": {"type": "string"}
+  }
+}

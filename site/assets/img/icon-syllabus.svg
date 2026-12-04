@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="ttl" fill="none">
+<title id="ttl">Syllabus</title>
+<desc>Open textbook with text lines.</desc>
+<g stroke="#0B1F4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 16 C20 13 14 12 9 13 L9 34 C14 33 20 34 24 37 Z" fill="#FFFFFF"/>
+<path d="M24 16 C28 13 34 12 39 13 L39 34 C34 33 28 34 24 37 Z" fill="#FFFFFF"/>
+<path d="M24 16 V37"/>
+<g stroke="#2347C5" stroke-width="2.4">
+<path d="M13.5 20.5 L20 21.3"/><path d="M13.5 25 L20 25.8"/><path d="M13.5 29.5 L18 30.2"/>
+<path d="M34.5 20.5 L28 21.3"/><path d="M34.5 25 L28 25.8"/><path d="M34.5 29.5 L30 30.2"/>
+</g>
+</g>
+</svg>

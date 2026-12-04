@@ -1,0 +1,14 @@
+name: Report a mistake
+description: Tell us about wrong or outdated information on the site
+labels: ["data-error"]
+body:
+  - type: input
+    id: page
+    attributes: {label: Page or document title, description: Which page or document is wrong?}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What is wrong?, description: Please include the official link that shows the correct information if you have one.}
+    validations: {required: true}
+  - type: markdown
+    attributes: {value: "Please do not include phone numbers, addresses or other private details."}
