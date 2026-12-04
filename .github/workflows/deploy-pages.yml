@@ -39,16 +39,23 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Verify the published site opens
         run: |
-          url="${{ steps.deployment.outputs.page_url }}"
-          echo "Deployed to: $url"
-          for i in 1 2 3 4 5; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" -L "$url" || true)
-            echo "attempt $i: HTTP $code"
-            if [ "$code" = "200" ]; then
-              echo "Site is live."
-              exit 0
-            fi
-            sleep 10
+          base="${{ steps.deployment.outputs.page_url }}"
+          base="${base%/}"
+          echo "Deployed to: $base"
+          paths=""
+          for p in "" "index.html" "syllabus.html" "papers.html" "results.html" "date-sheets.html" \
+                   "notifications.html" "calendar.html" "schools.html" "scholarships.html" "library.html" \
+                   "search.html" "about.html" "contact.html" "report.html" "privacy.html" "terms.html" \
+                   "verification.html" "guides.html" "contribute.html" "404.html" \
+                   "robots.txt" "sitemap.xml" "config.js" "assets/css/styles.css" "assets/js/app.js" \
+                   "assets/img/logo-full.svg"; do
+            url="$base/$p"
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L --retry 3 --retry-delay 5 "$url" || true)
+            echo "$code  $url"
+            if [ "$code" != "200" ]; then paths="$paths\n  $code $url"; fi
           done
-          echo "::error::Deployment finished but the site did not return HTTP 200."
-          exit 1
+          if [ -n "$paths" ]; then
+            echo -e "::error::Some published URLs did not return 200:$paths"
+            exit 1
+          fi
+          echo "All checked URLs returned HTTP 200."
