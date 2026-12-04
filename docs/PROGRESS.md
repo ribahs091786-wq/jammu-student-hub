@@ -5,8 +5,9 @@
 - [x] Stage 4 - Source registry check tool and Scrapy spider (written; **not run against any real site**)
 - [x] Stage 5 - PDF extraction and OCR code (OCR output never auto-verified; PyMuPDF branch untested here)
 - [x] Stage 6 - Verification rules, duplicates, history, review queue (tested with fake downloads)
-- [x] Stage 7 - GitHub Actions (daily update via pull request, manual source check, Pages deploy, validation) - **never run on GitHub**
-- [x] Stage 8 - Firebase reviews/help/replies code and draft rules (**not tested against live Firebase**); API plan documented, not built
+- [x] Stage 7 - GitHub Actions (daily update via pull request, manual source check, Pages deploy, validation) - **now running on GitHub**: the validate job passes; the Pages deploy needs the Pages site to exist (configure-pages runs with `enablement: true`)
+- [x] Stage 8 - Firebase reviews/help/replies/admin code and rules (**still not tested against live Firebase**); migration script with dry run; see docs/FIREBASE_MIGRATION.md
 - [x] Stage 9 - Tests, static accessibility/contrast checks, security review of rules (see docs/TEST_REPORT.md)
 - [x] Stage 10 - Android guides
 - [ ] Owner tasks: upload to GitHub, set Pages source, run workflows, check each source's terms, set `site_url`, supply final SVGs, set up Firebase, review privacy/terms text with a professional, `demo: false`, real data
+- [ ] Pages deploy: first deployment after enabling Pages failed with "Deployment failed, try again later" (transient); re-run the workflow to confirm the published URL returns 200
