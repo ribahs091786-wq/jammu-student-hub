@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-05",
+  "active_sources": 0,
+  "items_seen": 0,
+  "new": 0,
+  "new_version": 0,
+  "duplicates": 0,
+  "unavailable": 0,
+  "blocked_by_robots": 0,
+  "skipped_non_official": 0,
+  "skipped_unknown_source": 0,
+  "note": "No active sources. Nothing was fetched. Activate sources only after the checks in docs/ADMIN_GUIDE.md.",
+  "review_queue_size": 0
+}
