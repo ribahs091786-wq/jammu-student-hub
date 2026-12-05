@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "title": "PM-USP Central Sector Scheme of Scholarship (CSSS) 2026-27",
+    "type": "scholarships",
+    "source": "National Scholarship Portal (scholarships.gov.in) and JKBOSE notification dated 03-12-2026",
+    "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+    "updated": "2026-12-05",
+    "url": "https://scholarships.gov.in",
+    "eligibility": "Class 12 passed from JKBOSE and in the top 20 percentile of your batch; family income up to Rs 4.5 lakh a year; must be studying in a recognised UG course; no other scholarship.",
+    "start": "Open now",
+    "last_date": "31 December 2026",
+    "scheme_state": "open"
+  },
+  {
+    "title": "PM-USP Special Scholarship for J&K and Ladakh (SSSJKL) 2026-27",
+    "type": "scholarships",
+    "source": "AICTE scheme guidelines and National Scholarship Portal (scholarships.gov.in)",
+    "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+    "updated": "2026-12-05",
+    "url": "https://scholarships.gov.in",
+    "eligibility": "Domicile of J&K or Ladakh; Class 12 passed from a JKBOSE or CBSE school in J&K; family income up to Rs 8 lakh. Pays tuition fee up to Rs 30,000 (general degree), Rs 1.25 lakh (engineering, nursing, pharmacy, law) or Rs 3 lakh (MBBS/BDS), plus Rs 1 lakh maintenance allowance every year.",
+    "start": "Open now",
+    "last_date": "31 December 2026",
+    "scheme_state": "open"
+  },
+  {
+    "title": "Post-Matric Scholarship for SC students, Jammu and Kashmir 2026-27",
+    "type": "scholarships",
+    "source": "National Scholarship Portal (scholarships.gov.in)",
+    "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+    "updated": "2026-12-05",
+    "url": "https://scholarships.gov.in",
+    "eligibility": "SC students of J&K studying after Class 10. Income and course conditions as per the state scheme.",
+    "start": "Open now",
+    "last_date": "31 December 2026",
+    "scheme_state": "open"
+  },
+  {
+    "title": "SBI Platinum Jubilee Asha Scholarship 2026-27",
+    "type": "scholarships",
+    "source": "SBI Foundation and sbiashascholarship.co.in",
+    "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+    "updated": "2026-12-05",
+    "url": "https://sbiashascholarship.co.in",
+    "eligibility": "Class 9 to 12: Rs 15,000 a year, 75% marks in the previous class (65% for SC/ST), family income up to Rs 3 lakh. UG: Rs 75,000. PG: Rs 1.5 lakh.",
+    "start": "Closed for 2026-27",
+    "last_date": "19 September 2026",
+    "scheme_state": "closed"
+  },
+  {
+    "title": "National Means-cum-Merit Scholarship (NMMS) 2026-27",
+    "type": "scholarships",
+    "source": "JKBOSE notification dated 28-10-2026",
+    "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+    "updated": "2026-12-05",
+    "url": "https://jkbose.jk.gov.in",
+    "eligibility": "Class 8 students of government, government-aided or local body schools; 55% in Class 7; family income up to Rs 3.5 lakh. Rs 12,000 a year for Classes 9 to 12.",
+    "start": "Closed for 2026-27",
+    "last_date": "15 November 2026",
+    "scheme_state": "closed"
+  },
+  {
+    "title": "PM YASASVI Scholarship for OBC, EBC and DNT students 2026-27",
+    "type": "scholarships",
+    "source": "National Scholarship Portal (scholarships.gov.in)",
+    "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+    "updated": "2026-12-05",
+    "url": "https://scholarships.gov.in",
+    "eligibility": "OBC, EBC or DNT students. The school-level scheme closed on 30 November 2026; the college-level scheme is open until 31 December 2026.",
+    "start": "College level open now",
+    "last_date": "31 December 2026",
+    "scheme_state": "open"
+  },
+  {
+    "title": "JKBOSE syllabus for Classes 9 to 12",
+    "type": "syllabus",
+    "source": "Jammu and Kashmir Board of School Education (official website)",
+    "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+    "updated": "2026-12-05",
+    "url": "https://jkbose.jk.gov.in",
+    "cls": 10,
+    "subject": "All subjects",
+    "year": "2026-27"
+  },
+  {
+    "title": "JKBOSE previous question papers",
+    "type": "papers",
+    "source": "Jammu and Kashmir Board of School Education (official website)",
+    "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+    "updated": "2026-12-05",
+    "url": "https://jkbose.jk.gov.in",
+    "cls": 10,
+    "subject": "All subjects",
+    "year": "2026-27"
+  },
+  {
+    "title": "JKBOSE results and gazettes",
+    "type": "results",
+    "source": "Jammu and Kashmir Board of School Education (official website)",
+    "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+    "updated": "2026-12-05",
+    "url": "https://jkbose.jk.gov.in",
+    "year": "2026-27"
+  },
+  {
+    "title": "JKBOSE date sheets and examination notices",
+    "type": "dates",
+    "source": "Jammu and Kashmir Board of School Education (official website)",
+    "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+    "updated": "2026-12-05",
+    "url": "https://jkbose.jk.gov.in",
+    "year": "2026-27"
+  },
+  {
+    "title": "JKBOSE official circulars and announcements",
+    "type": "notices",
+    "source": "Jammu and Kashmir Board of School Education (official website)",
+    "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+    "updated": "2026-12-05",
+    "url": "https://jkbose.jk.gov.in"
+  }
+]

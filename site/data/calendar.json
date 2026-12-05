@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "date": "2026-12-25",
+    "title": "Christmas Day",
+    "kind": "holiday",
+    "source": "Government of India — fixed national holiday"
+  },
+  {
+    "date": "2027-01-26",
+    "title": "Republic Day",
+    "kind": "holiday",
+    "source": "Government of India — fixed national holiday"
+  },
+  {
+    "date": "2027-03-22",
+    "title": "Holi (date to be confirmed by the J&K holiday order)",
+    "kind": "holiday",
+    "source": "J&K Government holiday order — confirm before relying on it"
+  },
+  {
+    "date": "2027-08-15",
+    "title": "Independence Day",
+    "kind": "holiday",
+    "source": "Government of India — fixed national holiday"
+  },
+  {
+    "date": "2027-10-02",
+    "title": "Gandhi Jayanti",
+    "kind": "holiday",
+    "source": "Government of India — fixed national holiday"
+  }
+]
