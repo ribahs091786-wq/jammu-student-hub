@@ -134,3 +134,33 @@ html,body{overflow-x:hidden}
   .hg{grid-template-columns:minmax(0,1fr)}
   .hg>*{min-width:0;max-width:100%}
 }
+
+/* ---------- life on the page ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.hero h1{animation:riseIn .5s ease both}
+.hero .lead{animation:riseIn .5s .08s ease both}
+.hero .sb{animation:riseIn .5s .16s ease both}
+.hero-chips .chip{animation:popIn .35s ease both}
+.hero-chips .chip:nth-child(2){animation-delay:.05s}
+.hero-chips .chip:nth-child(3){animation-delay:.1s}
+.hero-chips .chip:nth-child(4){animation-delay:.15s}
+.hero-chips .chip:nth-child(5){animation-delay:.2s}
+.hero-chips .chip:nth-child(6){animation-delay:.25s}
+.hero-chips .chip:nth-child(7){animation-delay:.3s}
+.card,.tile,.panel{animation:riseIn .35s ease both}
+.tile{transition:transform .18s ease,box-shadow .18s ease}
+.tile:hover,.tile:focus{transform:translateY(-3px);box-shadow:0 8px 22px rgba(11,31,75,.14)}
+.btn{transition:background .15s ease,transform .12s ease}
+.btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- class picker + syllabus chart ---------- */
+.cls-pick{display:flex;flex-wrap:wrap;gap:10px}
+.cls-pick .chip{min-height:48px;padding:10px 18px;font-size:16px;border-color:var(--bd);color:var(--navy);background:#fff;cursor:pointer}
+.cls-pick .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chart{display:grid;gap:0}
+.crow{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd);font-size:15px}
+.crow:last-child{border-bottom:0}
+.crow b{color:var(--navy);font-weight:600}
+.crow span{color:var(--muted);font-size:13px}
