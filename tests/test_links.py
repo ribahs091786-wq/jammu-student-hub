@@ -140,7 +140,7 @@ class SeoTests(unittest.TestCase):
     def test_stylesheet_and_icon_present(self):
         for page in pages():
             hrefs = [l.get("href", "") for l in parse(page).links]
-            self.assertTrue(any(h.endswith("styles.css") for h in hrefs), f"{page.name}: stylesheet missing")
+            self.assertTrue(any(h.split("?")[0].endswith("styles.css") for h in hrefs), f"{page.name}: stylesheet missing")
             self.assertTrue(any("logo-mark.svg" in h for h in hrefs), f"{page.name}: favicon missing")
 
     def test_sitemap_lists_real_pages(self):
@@ -148,7 +148,7 @@ class SeoTests(unittest.TestCase):
         locs = re.findall(r"<loc>([^<]+)</loc>", sm)
         self.assertTrue(locs, "sitemap is empty")
         for loc in locs:
-            rel = loc.split("/jammu-student-hub/")[-1]
+            rel = loc.split("/jammu-student-hub/")[-1].split("?")[0]
             target = SITE / ("index.html" if rel in ("", "jammu-student-hub/") else rel)
             self.assertTrue(target.exists(), f"sitemap points at a missing file: {loc}")
 

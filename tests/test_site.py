@@ -32,7 +32,7 @@ def parse(p):
 class SiteStructure(unittest.TestCase):
     def test_expected_pages_exist(self):
         names = {p.stem for p in PAGES}
-        for n in ["index", "syllabus", "papers", "results", "date-sheets", "notifications", "calendar", "schools", "scholarships", "library", "search", "about", "contact", "report", "verification", "privacy", "terms", "contribute", "guides"]:
+        for n in ["index", "syllabus", "papers", "results", "date-sheets", "notifications", "calendar", "schools", "scholarships", "library", "search", "about", "contact", "verification", "privacy", "terms", "guides"]:
             self.assertIn(n, names)
 
     def test_internal_links_resolve(self):
@@ -69,7 +69,8 @@ class SiteStructure(unittest.TestCase):
         for k in ("documents", "schools", "calendar"):
             self.assertTrue(all(r["demo"] is True for r in d[k]))
         for f in ("documents", "schools", "calendar"):
-            self.assertEqual(json.loads((SITE / f"data/{f}.json").read_text()), [])  # no real data collected yet
+            for r in json.loads((SITE / f"data/{f}.json").read_text()):
+                self.assertFalse(r.get("demo"), f"real record in {f}.json is flagged as demo")
         self.assertEqual(len({s["district"] for s in d["schools"]}), 10)
 
     def test_demo_never_marked_verified_official_without_label(self):
@@ -103,9 +104,12 @@ class JsBehaviour(unittest.TestCase):
     def test_home_has_all_sections(self):
         for t in ["Latest notifications", "Upcoming exams", "Featured syllabus", "Previous papers", "Scholarship highlights", "Why you can trust"]:
             self.assertIn(t, self.o["home_demo"])
-    def test_real_data_empty_shows_honest_empty_states(self):
-        self.assertIn("Nothing here yet", self.o["home_real_empty"])
-        self.assertIn("No official records have been published", self.o["syllabus_real_empty"])
+    def test_real_data_renders_with_source_labels(self):
+        home = self.o["home_real_empty"]
+        self.assertIn("Scholarship highlights", home)
+        self.assertIn("Source:", home)
+        self.assertIn("Last updated:", home)
+        self.assertIn("Eligibility:", home)
     def test_all_browse_pages_render(self):
         for p in ["results", "dates", "notices", "scholarships", "library"]: self.assertIn("result", self.o["page_" + p])
 

@@ -55,7 +55,8 @@ class PageQualityTests(unittest.TestCase):
                 self.assertIn("alt=", tag, f"{p.name}: {tag}")
             for src in re.findall(r'<(?:img|script)[^>]+src="([^"]+)"', h):
                 if not src.startswith("http"):
-                    self.assertTrue((SITE / src).exists(), f"{p.name}: missing {src}")
+                    clean = src.split("?")[0]
+                    self.assertTrue((SITE / clean).exists(), f"{p.name}: missing {src}")
 
     def test_js_referenced_icons_exist(self):
         js = (SITE / "assets/js/app.js").read_text(encoding="utf-8")
