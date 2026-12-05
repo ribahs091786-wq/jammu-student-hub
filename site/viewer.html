@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Open a document here | Jammu Student Hub</title>
+<meta name="description" content="Read an official JKBOSE document without leaving Jammu Student Hub.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ribahs091786-wq.github.io/jammu-student-hub/viewer.html">
+<meta name="theme-color" content="#0B1F4B">
+<link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=2">
+</head>
+<body data-page="viewer">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar"><a class="logo" href="index.html" aria-label="Jammu Student Hub home"><img class="brand-logo" src="assets/img/logo-full.svg" alt="Jammu Student Hub" width="215" height="48"></a></div></header>
+
+<main class="w pg" id="content">
+<div class="crumb"><a href="index.html">Home</a> / Document</div>
+<h1 id="docTitle">Document</h1>
+<p class="m" style="font-size:16px;margin-bottom:12px" id="docNote">Loading the official page…</p>
+
+<div id="viewerBox" class="viewer">
+  <iframe id="docFrame" title="Official document" src="about:blank" loading="lazy" referrerpolicy="no-referrer"></iframe>
+</div>
+
+<div id="fallback" class="panel" hidden>
+  <h2 style="font-size:17px;margin:0 0 8px">This page cannot be shown inside our site</h2>
+  <p class="m">The official website does not allow its pages to be embedded. Open it in a new tab — you will be reading the same official page, and you can come back here any time.</p>
+  <p style="margin-top:12px"><a class="btn" id="openOfficial" href="#" rel="noopener" target="_blank">Open the official page →</a></p>
+</div>
+
+<p class="m" style="margin-top:14px;font-size:13px">The document itself is published by the official website. Jammu Student Hub only links to it, so what you read is always the latest official version.</p>
+</main>
+
+<footer><div class="w"><div><a href="about.html">About</a><a href="guides.html">Student Guides</a><a href="verification.html">Verification Policy</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact / Help</a><a href="search.html">Search</a></div><p style="margin:10px 0 0">Jammu Student Hub is an independent education information service. It is not a government website. Always confirm important details on the official source.</p></div></footer>
+
+<script src="config.js?v=2"></script>
+<script src="assets/js/i18n.js?v=2"></script>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var u = p.get("u") || "";
+  var t = p.get("t") || "Official document";
+  var ok = /^https:\/\//.test(u);
+  document.getElementById("docTitle").textContent = t;
+  var note = document.getElementById("docNote");
+  var box = document.getElementById("viewerBox");
+  var fb = document.getElementById("fallback");
+  var open = document.getElementById("openOfficial");
+
+  if (!ok) {
+    note.textContent = "No document was given.";
+    box.hidden = true;
+    fb.hidden = false;
+    open.href = "index.html";
+    open.textContent = "Go back home →";
+    return;
+  }
+
+  open.href = u;
+  note.textContent = "Reading from the official website: " + u;
+  document.getElementById("docFrame").src = u;
+
+  // If the official site refuses to be embedded, show the honest fallback.
+  setTimeout(function () {
+    var f = document.getElementById("docFrame");
+    var loaded = false;
+    try { loaded = !!(f.contentDocument && f.contentDocument.body && f.contentDocument.body.childElementCount); } catch (e) { loaded = true; }
+    if (!loaded) { box.hidden = true; fb.hidden = false; }
+  }, 2500);
+})();
+</script>
+</body>
+</html>

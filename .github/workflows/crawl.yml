@@ -49,5 +49,11 @@ jobs:
           git add data site
           git commit -m "Data update $(date -u +%F)"
           git push origin "$BR"
-          gh pr create --base main --head "$BR" --title "Data update $(date -u +%F)" \
-            --body "Automatic update. Review data/review/queue.json and the changed records before merging. Nothing here is published until merged."
+          if gh pr create --base main --head "$BR" --title "Data update $(date -u +%F)" \
+            --body "Automatic update. Review data/review/queue.json and the changed records before merging. Nothing here is published until merged."; then
+            echo "Pull request opened."
+          else
+            echo "::warning::This repository does not allow GitHub Actions to open pull requests."
+            echo "::warning::Turn it on in Settings > Actions > General > Workflow permissions, then re-run this job."
+            echo "The branch $BR is pushed, so the checked data is safe and can be merged by hand."
+          fi

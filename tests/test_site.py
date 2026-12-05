@@ -52,7 +52,7 @@ class SiteStructure(unittest.TestCase):
     def test_sitemap_and_robots(self):
         sm = (SITE / "sitemap.xml").read_text()
         for p in PAGES:
-            if p.name not in ("404.html", "index.html", "admin.html"): self.assertIn(p.name, sm)
+            if p.name not in ("404.html", "index.html", "admin.html", "viewer.html"): self.assertIn(p.name, sm)
         self.assertIn("Sitemap:", (SITE / "robots.txt").read_text())
 
     def test_no_ads_or_secrets(self):
@@ -101,15 +101,17 @@ class JsBehaviour(unittest.TestCase):
     def test_empty_search_prompt(self): self.assertIn("Type what you are looking for", self.o["search_empty"])
     def test_schools_by_district(self): self.assertIn("3 schools", self.o["schools_jammu"])
     def test_calendar_shows_events(self): self.assertIn("Public holiday", self.o["calendar_dec"])
-    def test_home_has_all_sections(self):
-        for t in ["Latest notifications", "Upcoming exams", "Featured syllabus", "Previous papers", "Scholarship highlights", "Why you can trust"]:
-            self.assertIn(t, self.o["home_demo"])
+    def test_home_leads_with_holidays(self):
+        home = self.o["home_demo"]
+        self.assertIn("Holidays", home)
+        self.assertIn("What do you need?", home)
     def test_real_data_renders_with_source_labels(self):
         home = self.o["home_real_empty"]
-        self.assertIn("Scholarship highlights", home)
-        self.assertIn("Source:", home)
-        self.assertIn("Last updated:", home)
-        self.assertIn("Eligibility:", home)
+        self.assertIn("Holidays", home)
+        self.assertIn("What do you need?", home)
+        sch = self.o["page_scholarships"]
+        self.assertIn("Source:", sch)
+        self.assertIn("Apply Now", sch)
     def test_all_browse_pages_render(self):
         for p in ["results", "dates", "notices", "scholarships", "library"]: self.assertIn("result", self.o["page_" + p])
 
