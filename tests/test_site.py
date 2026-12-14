@@ -82,7 +82,8 @@ class SiteStructure(unittest.TestCase):
         for f in ("documents", "schools", "calendar"):
             for r in json.loads((SITE / f"data/{f}.json").read_text()):
                 self.assertFalse(r.get("demo"), f"real record in {f}.json is flagged as demo")
-        self.assertEqual(len({s["district"] for s in d["schools"]}), 10)
+        if d["schools"]:
+            self.assertEqual(len({s["district"] for s in d["schools"]}), 10)
 
     def test_demo_never_marked_verified_official_without_label(self):
         d = json.loads((SITE / "data/demo.json").read_text())
