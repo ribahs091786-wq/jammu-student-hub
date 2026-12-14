@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="ttl" fill="none">
-<title id="ttl">PDF library</title>
-<desc>Stacked document sheets with a folded front page.</desc>
-<g stroke-linecap="round" stroke-linejoin="round">
-<rect x="9" y="7" width="23" height="27" rx="3" fill="#D6E0F5" stroke="#0B1F4B" stroke-width="2.5"/>
-<rect x="13" y="10" width="23" height="27" rx="3" fill="#F5F8FF" stroke="#0B1F4B" stroke-width="2.5"/>
-<path d="M17 13 H31 L38 20 V41 H17 Z" fill="#FFFFFF" stroke="#0B1F4B" stroke-width="3"/>
-<path d="M31 13 L38 20 H31 Z" fill="#D6E0F5" stroke="#0B1F4B" stroke-width="2.5"/>
-<path d="M21.5 25 H33.5" stroke="#2347C5" stroke-width="2.4"/>
-<path d="M21.5 30 H33.5" stroke="#D6E0F5" stroke-width="2.4"/>
-<path d="M21.5 35 H29" stroke="#D6E0F5" stroke-width="2.4"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect x="22" y="6" width="34" height="44" rx="6" fill="#e4edff" stroke="#1d5fd1" stroke-width="3"/><path d="M14 14H36L46 24V56Q46 60 42 60H14Q10 60 10 56V18Q10 14 14 14Z" fill="#fff" stroke="#1d5fd1" stroke-width="3" stroke-linejoin="round"/><path d="M36 14V22Q36 24 38 24H46Z" fill="#1d5fd1"/><rect x="14" y="40" width="28" height="12" rx="3" fill="#d6336c"/><g fill="#fff"><rect x="18" y="44" width="2.6" height="4"/><rect x="23" y="44" width="8" height="1.8"/><rect x="23" y="47" width="8" height="1.8"/></g><rect x="16" y="26" width="16" height="3" rx="1.5" fill="#7048e8"/><rect x="16" y="32" width="12" height="3" rx="1.5" fill="#7048e8"/></svg>

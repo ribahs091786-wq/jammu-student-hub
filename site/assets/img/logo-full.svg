@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="430" height="96" viewBox="0 0 430 96" role="img" aria-labelledby="ttl" fill="none">
-<title id="ttl">Jammu Student Hub</title>
-<desc>Horizontal logo: brand mark with editable wordmark text.</desc>
-<g transform="translate(4 4) scale(0.92)">
-<g>
-<rect width="96" height="96" rx="22" fill="#0B1F4B"/>
-<circle cx="70" cy="26" r="6" fill="#F59E0B"/>
-<path d="M15 66 L35 32 L47 49 L59 36 L81 66 Z" fill="#D6E0F5" stroke="#0B1F4B" stroke-width="2.2" stroke-linejoin="round"/>
-<path d="M16 64 C25 59 39 58.5 48 63.5 V73 C39 68.5 25 69 16 73 Z" fill="#FFFFFF" stroke="#0B1F4B" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M80 64 C71 59 57 58.5 48 63.5 V73 C57 68.5 71 69 80 73 Z" fill="#FFFFFF" stroke="#0B1F4B" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M48 63.5 V73" stroke="#0B1F4B" stroke-width="2" stroke-linecap="round"/>
-</g>
-</g>
-<text x="112" y="57" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="-0.2" fill="#0B1F4B">Jammu <tspan fill="#2347C5">Student Hub</tspan></text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 96" width="340" height="96"><rect width="96" height="96" rx="24" fill="#ff9f1c"/><path d="M32 51a16 16 0 0 1 32 0z" fill="#0a2f7a"/><path d="M40 33l-4-7M48 30v-8M56 33l4-7" stroke="#0a2f7a" stroke-width="3.2" stroke-linecap="round"/><path d="M48 56c-8-5-17.4-5.9-24-3.5v26.8c6.6-2.4 16-1.5 24 3.5z" fill="#fff" stroke="#0a2f7a" stroke-width="2.2" stroke-linejoin="round"/><path d="M48 56c8-5 17.4-5.9 24-3.5v26.8c-6.6-2.4-16-1.5-24 3.5z" fill="#fff" stroke="#0a2f7a" stroke-width="2.2" stroke-linejoin="round"/><text x="116" y="44" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="30" font-weight="700" fill="#ffffff">Jammu</text><text x="116" y="78" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="30" font-weight="700" fill="#ffffff">Student Hub</text></svg>

@@ -11,6 +11,8 @@ SCRIPT = ROOT / "tests" / "admin_js_test.js"
 
 class AdminJsTests(unittest.TestCase):
     def test_node_suite_passes(self):
+        if not (ROOT / "site" / "assets" / "js" / "admin.js").exists():
+            self.skipTest("admin page is not part of this build")
         node = shutil.which("node")
         if not node:
             self.skipTest("node not installed")

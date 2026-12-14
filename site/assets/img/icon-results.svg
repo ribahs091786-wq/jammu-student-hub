@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="ttl" fill="none">
-<title id="ttl">Results</title>
-<desc>Trophy with a star.</desc>
-<g stroke="#0B1F4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M15 8 H33 V19 C33 24.5 29 29 24 29 C19 29 15 24.5 15 19 Z" fill="#FFFFFF"/>
-<path d="M15 11 H10 V14.5 C10 18 12.4 20.6 15.6 21.1"/>
-<path d="M33 11 H38 V14.5 C38 18 35.6 20.6 32.4 21.1"/>
-<path d="M24 29 V35"/>
-<path d="M21 35 H27 L30 41 H18 Z" fill="#FFFFFF"/>
-<path d="M15 41.5 H33"/>
-<path d="M24.00 11.50 L25.53 15.40 L29.71 15.65 L26.47 18.30 L27.53 22.35 L24.00 20.10 L20.47 22.35 L21.53 18.30 L18.29 15.65 L22.47 15.40 Z" fill="#F59E0B"/>
-</g>
-</svg>
+<svg width="64" height="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="none" stroke="#ff9f1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14H11Q11 29 22 31"/><path d="M44 14H53Q53 29 42 31"/></g><path d="M19 8H45V26Q45 40 32 40Q19 40 19 26Z" fill="#ff9f1c"/><rect x="28.5" y="38" width="7" height="9" fill="#ff9f1c"/><rect x="18" y="46" width="28" height="9" rx="3.5" fill="#0a2f7a"/><path d="M32 14L34.6 19.6L40.6 20.3L36.1 24.4L37.4 30.4L32 27.4L26.6 30.4L27.9 24.4L23.4 20.3L29.4 19.6Z" fill="#fff"/></svg>

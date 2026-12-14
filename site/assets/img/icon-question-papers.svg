@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="ttl" fill="none">
-<title id="ttl">Question papers</title>
-<desc>Exam paper with a folded corner and a check mark.</desc>
-<g stroke="#0B1F4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 6 H29 L38 15 V42 H12 Z" fill="#FFFFFF"/>
-<path d="M29 6 L38 15 H29 Z" fill="#D6E0F5"/>
-<path d="M17.5 21.5 L21 25 L27.5 18" stroke="#2347C5"/>
-<path d="M17 30.5 H31" stroke="#D6E0F5"/>
-<path d="M17 35.5 H25" stroke="#D6E0F5"/>
-</g>
-</svg>
+<svg width="64" height="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M14 8H36L48 20V54Q48 58 44 58H14Q10 58 10 54V12Q10 8 14 8Z" fill="#fff" stroke="#1d5fd1" stroke-width="3" stroke-linejoin="round"/><path d="M36 8V16Q36 20 40 20H48Z" fill="#1d5fd1"/><g fill="#7048e8"><rect x="16" y="26" width="22" height="3.5" rx="1.75"/><rect x="16" y="34" width="26" height="3.5" rx="1.75"/><rect x="16" y="42" width="14" height="3.5" rx="1.75"/></g><g transform="translate(46 44) rotate(35)"><rect x="-4.5" y="-18" width="9" height="26" rx="2" fill="#ff9f1c"/><rect x="-4.5" y="-25" width="9" height="8" rx="3" fill="#d6336c"/><path d="M-4.5 8L0 17L4.5 8Z" fill="#0a2f7a"/></g></svg>

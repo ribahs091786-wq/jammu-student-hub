@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="ttl" fill="none">
-<title id="ttl">Notifications</title>
-<desc>Notification bell with an alert dot.</desc>
-<g stroke="#0B1F4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M24 6.5 C17.5 6.5 14 11.5 14 18 V25 L10.5 31.5 H37.5 L34 25 V18 C34 11.5 30.5 6.5 24 6.5 Z" fill="#FFFFFF"/>
-<path d="M20 34.5 A4.2 4.2 0 0 0 28 34.5"/>
-<circle cx="35" cy="10.5" r="6.5" fill="#FFFFFF"/>
-<circle cx="35" cy="10.5" r="4.5" fill="#F59E0B" stroke-width="2"/>
-</g>
-</svg>
+<svg width="64" height="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="9" r="3.5" fill="#0a2f7a"/><path d="M32 11C22 11 18 19 18 27V36L12 44H52L46 36V27C46 19 42 11 32 11Z" fill="#1d5fd1" stroke="#1d5fd1" stroke-width="4" stroke-linejoin="round"/><path d="M25 22Q23 26 23 31" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="32" cy="52" r="5" fill="#ff9f1c"/><circle cx="47" cy="15" r="8" fill="#d6336c" stroke="#fff" stroke-width="3"/></svg>
