@@ -27,7 +27,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .bar{display:flex;align-items:center;gap:12px;padding:6px 16px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;color:#fff;text-decoration:none;white-space:nowrap}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;color:#fff}
-.brand i{background:#fff;border-radius:9px;width:32px;height:32px;display:grid;place-items:center;flex:none}.brand i svg{width:22px;height:22px}
+.brand i{background:none;border-radius:10px;width:34px;height:34px;display:grid;place-items:center;flex:none}.brand i svg{width:34px;height:34px}
 .mk{width:34px;height:34px;border-radius:9px;background:#fff;color:var(--navy);display:grid;place-items:center}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
 nav a{padding:12px 12px;font-weight:600;font-size:15px;color:#cfdcff;white-space:nowrap;text-decoration:none;border-bottom:3px solid transparent}
@@ -108,8 +108,8 @@ main.w{padding-top:32px;padding-bottom:56px}
 #splash.out{opacity:0;visibility:hidden}
 .sp-in{max-width:420px;animation:spin-in .8s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes spin-in{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
-.sp-mk{width:92px;height:92px;border-radius:26px;background:#fff;margin:0 auto 18px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop 1.6s ease-in-out infinite alternate}
-.sp-mk svg{width:60px;height:60px}@keyframes pop{to{transform:translateY(-6px) scale(1.04)}}
+.sp-mk{width:96px;height:96px;border-radius:26px;background:none;margin:0 auto 18px;display:grid;place-items:center;box-shadow:0 12px 32px rgba(0,0,0,.35);animation:pop 1.6s ease-in-out infinite alternate}
+.sp-mk svg{width:96px;height:96px}@keyframes pop{to{transform:translateY(-6px) scale(1.04)}}
 .sp-w{margin:0;font-size:18px;opacity:.9;letter-spacing:.04em}.sp-n{margin:2px 0 6px;font-size:clamp(32px,9vw,46px);font-weight:800;line-height:1.1}
 .sp-t{margin:0 0 22px;opacity:.9}.sp-c{margin:0 0 10px;font-size:13px;opacity:.8;text-transform:uppercase;letter-spacing:.08em}
 .sp-l{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.sp-l button{padding:8px 18px;font-size:16px;min-height:44px}
@@ -155,11 +155,28 @@ nav a{padding:12px 10px}
 footer a{display:inline-block;padding:4px 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.tile{transition:none}}
 </style>
-<script>window.__QS=(location.search||"").replace(/^\?/,"");window.__LANG=(function(){try{return localStorage.getItem("jsh_lang")||"en"}catch(e){return "en"}})();window.__NOSPLASH=true;window.__go=function(h){location.href=h};</script></head>
+<style id="mobnav">
+.navbtn{display:none;align-items:center;gap:6px;margin-left:auto;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:600;min-height:44px}
+@media(max-width:899px){
+ html,body{overflow-x:hidden;max-width:100%}
+ .bar{flex-wrap:nowrap!important;position:relative;padding-bottom:6px}
+ .logo{flex:1 1 auto!important;padding:6px 0 2px!important}
+ .navbtn{display:inline-flex}
+ nav{position:absolute;left:0;right:0;top:100%;margin:0!important;padding:6px 16px 14px!important;
+     flex-direction:column;align-items:stretch;display:none;background:var(--navy);
+     box-shadow:0 14px 26px rgba(0,0,0,.35);max-height:70vh;overflow-y:auto;overflow-x:hidden;
+     mask-image:none!important;-webkit-mask-image:none!important;scroll-snap-type:none!important}
+ nav.open{display:flex}
+ nav::after{display:none!important}
+ nav a{padding:13px 4px!important;border-top:1px solid rgba(255,255,255,.14)}
+ nav a[aria-current="page"]{border-bottom:0;color:#ffc46b}
+ .lang{margin:6px 0 10px!important;padding:0 0 10px!important;border-bottom:1px solid rgba(255,255,255,.14)}
+}
+</style><script>window.__QS=(location.search||"").replace(/^\?/,"");window.__LANG=(function(){try{return localStorage.getItem("jsh_lang")||"en"}catch(e){return "en"}})();window.__NOSPLASH=true;window.__go=function(h){location.href=h};</script></head>
 <body data-page="schools">
-<div id="splash" role="dialog" aria-label="Welcome"><noscript><style>#splash{display:none}</style></noscript><div class="sp-in"><div class="sp-mk"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="70" cy="26" r="7" fill="#ff9f1c"/><path d="M12 70 L34 30 L47 50 L60 36 L84 70 Z" fill="#0a2f7a"/></svg></div><p class="sp-w">Welcome to</p><p class="sp-n">Jammu Student Hub</p><p class="sp-t">Everything for your class, in one place</p><p class="sp-c">Choose your language</p><div class="sp-l"><button type="button" data-l="hi" data-nt>हिंदी</button><button type="button" data-l="en" data-nt>English</button><button type="button" data-l="hl" data-nt>Hinglish</button></div><div class="sp-bar"><i></i></div></div></div>
+<div id="splash" role="dialog" aria-label="Welcome"><noscript><style>#splash{display:none}</style></noscript><div class="sp-in"><div class="sp-mk"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#ff9f1c"/><path d="M32 51a16 16 0 0 1 32 0z" fill="#0a2f7a"/><path d="M40 33l-4-7M48 30v-8M56 33l4-7" stroke="#0a2f7a" stroke-width="3.2" stroke-linecap="round"/><path d="M48 56c-8-5-17.4-5.9-24-3.5v26.8c6.6-2.4 16-1.5 24 3.5z" fill="#fff" stroke="#0a2f7a" stroke-width="2.2" stroke-linejoin="round"/><path d="M48 56c8-5 17.4-5.9 24-3.5v26.8c-6.6-2.4-16-1.5-24 3.5z" fill="#fff" stroke="#0a2f7a" stroke-width="2.2" stroke-linejoin="round"/></svg></div><p class="sp-w">Welcome to</p><p class="sp-n">Jammu Student Hub</p><p class="sp-t">Everything for your class, in one place</p><p class="sp-c">Choose your language</p><div class="sp-l"><button type="button" data-l="hi" data-nt>हिंदी</button><button type="button" data-l="en" data-nt>English</button><button type="button" data-l="hl" data-nt>Hinglish</button></div><div class="sp-bar"><i></i></div></div></div>
 <a class="skip" href="#content">Skip to content</a>
-<header class="top"><div class="bar"><a class="logo" href="index.html" aria-label="Jammu Student Hub home"><span class="brand"><i><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="70" cy="26" r="7" fill="#ff9f1c"/><path d="M12 70 L34 30 L47 50 L60 36 L84 70 Z" fill="#0a2f7a"/></svg></i>Jammu Student Hub</span></a><nav aria-label="Main"><span class="lang" role="group" aria-label="Language"><button type="button" data-l="hi" data-nt>हिंदी</button><button type="button" data-l="en" data-nt>English</button><button type="button" data-l="hl" data-nt>Hinglish</button></span><a href="syllabus.html">Syllabus</a><a href="papers.html">Previous Papers</a><a href="results.html">Results</a><a href="date-sheets.html">Date Sheets</a><a href="notifications.html">Notifications</a><a href="calendar.html">Holidays & Calendar</a><a href="schools.html" aria-current="page">Schools</a><a href="scholarships.html">Scholarships</a><a href="library.html">PDF Library</a></nav></div></header>
+<header class="top"><div class="bar"><a class="logo" href="index.html" aria-label="Jammu Student Hub home"><span class="brand"><i><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#ff9f1c"/><path d="M32 51a16 16 0 0 1 32 0z" fill="#0a2f7a"/><path d="M40 33l-4-7M48 30v-8M56 33l4-7" stroke="#0a2f7a" stroke-width="3.2" stroke-linecap="round"/><path d="M48 56c-8-5-17.4-5.9-24-3.5v26.8c6.6-2.4 16-1.5 24 3.5z" fill="#fff" stroke="#0a2f7a" stroke-width="2.2" stroke-linejoin="round"/><path d="M48 56c8-5 17.4-5.9 24-3.5v26.8c-6.6-2.4-16-1.5-24 3.5z" fill="#fff" stroke="#0a2f7a" stroke-width="2.2" stroke-linejoin="round"/></svg></i>Jammu Student Hub</span></a><button type="button" class="navbtn" id="navbtn" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰ Menu</button><nav aria-label="Main" id="nav"><span class="lang" role="group" aria-label="Language"><button type="button" data-l="hi" data-nt>हिंदी</button><button type="button" data-l="en" data-nt>English</button><button type="button" data-l="hl" data-nt>Hinglish</button></span><a href="syllabus.html">Syllabus</a><a href="papers.html">Previous Papers</a><a href="results.html">Results</a><a href="date-sheets.html">Date Sheets</a><a href="notifications.html">Notifications</a><a href="calendar.html">Holidays & Calendar</a><a href="schools.html" aria-current="page">Schools</a><a href="scholarships.html">Scholarships</a><a href="library.html">PDF Library</a></nav></div></header>
 <div class="demo" id="demo"><div class="w"><b>DEMO DATA ON.</b> Records marked DEMO are invented samples for development, not real government data.</div></div>
 
 <main class="w pg" id="content"><div class="crumb"><a href="index.html">Home</a> / School Directory</div><h1>School Directory</h1><p class="m" style="font-size:16px;margin-bottom:16px">Pick a district or search by school name.</p><div id="app"></div></main>
@@ -329,5 +346,10 @@ if(sp){if(seen){sp.parentNode.removeChild(sp)}else{try{sessionStorage.setItem("j
 apply();window.addEventListener("load",apply);
 })();
 </script>
-</body>
+<script>(function(){var b=document.getElementById("navbtn"),n=document.querySelector('nav[aria-label="Main"]');
+if(!b||!n)return;
+b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});
+n.addEventListener("click",function(e){if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});
+})();</script></body>
 </html>
