@@ -91,16 +91,81 @@
   "url": "https://jkbose.nic.in/Syllabus-for-11th-class.html"
  },
  {
-  "type": "syllabus",
+  "type": "dates",
+  "cls": 10,
+  "subject": "",
+  "year": "2024-25",
+  "title": "Date Sheet for Class 10th Session Annual (Regular) 2025 for Hard Zone areas of UT of Jammu & Kashmir/Ladakh",
+  "source": "JKBOSE website",
+  "id": "jkbose-ds-10-1",
+  "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+  "updated": "2025-01-18",
+  "demo": false,
+  "url": "https://jkbose.nic.in/DateSheets10thJmu.html"
+ },
+ {
+  "type": "dates",
+  "cls": 10,
+  "subject": "",
+  "year": "2024-25",
+  "title": "Date Sheet for Class 10th Session Annual (Regular) 2025 for Soft Zone areas of UT of Jammu & Kashmir",
+  "source": "JKBOSE website",
+  "id": "jkbose-ds-10-2",
+  "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+  "updated": "2024-12-27",
+  "demo": false,
+  "url": "https://jkbose.nic.in/DateSheets10thJmu.html"
+ },
+ {
+  "type": "dates",
+  "cls": 11,
+  "subject": "",
+  "year": "2024-25",
+  "title": "Date Sheet for Class 11th Session Annual (Regular) 2025 for Hard Zone areas of UT of Jammu & Kashmir/Ladakh",
+  "source": "JKBOSE website",
+  "id": "jkbose-ds-11-1",
+  "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+  "updated": "2025-01-18",
+  "demo": false,
+  "url": "https://jkbose.nic.in/DateSheets11thJmu.html"
+ },
+ {
+  "type": "dates",
+  "cls": 11,
+  "subject": "",
+  "year": "2024-25",
+  "title": "Date Sheet of Class 11th Annual Regular 2025 Examination",
+  "source": "JKBOSE website",
+  "id": "jkbose-ds-11-2",
+  "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+  "updated": "2024-12-30",
+  "demo": false,
+  "url": "https://jkbose.nic.in/DateSheets11thJmu.html"
+ },
+ {
+  "type": "dates",
   "cls": 12,
   "subject": "",
-  "year": "",
-  "title": "Syllabus for Class 12th (JKBOSE syllabus index page)",
+  "year": "2024-25",
+  "title": "Date Sheet for Class 12th Session Annual (Regular) 2025 for Hard Zone areas of UT of Jammu & Kashmir/Ladakh",
   "source": "JKBOSE website",
-  "id": "jkbose-syl-12-1",
+  "id": "jkbose-ds-12-1",
   "status": "OFFICIAL_NOT_FULLY_VERIFIED",
-  "updated": "",
+  "updated": "2025-01-18",
   "demo": false,
-  "url": "https://jkbose.nic.in/syllabus.html"
+  "url": "https://jkbose.nic.in/DateSheets12thJmu.html"
+ },
+ {
+  "type": "dates",
+  "cls": 12,
+  "subject": "",
+  "year": "2024-25",
+  "title": "Datesheet of Class 12th Soft Zone Session Annual Regular 2025",
+  "source": "JKBOSE website",
+  "id": "jkbose-ds-12-2",
+  "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+  "updated": "2024-12-27",
+  "demo": false,
+  "url": "https://jkbose.nic.in/DateSheets12thJmu.html"
  }
 ]
