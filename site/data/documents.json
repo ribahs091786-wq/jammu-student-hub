@@ -273,8 +273,8 @@
   "updated": "2026-05-10",
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pages/syllabus.html",
-  "note": "Listed on the board syllabus page dated 10 May 2026. Its download link (files/syllabus-class9-2026-27.pdf) returned HTTP 404 on 18-12-2026, so the page is linked instead of the PDF.",
-  "checked": "2026-12-18"
+  "note": "Listed on the board syllabus page dated 10 May 2026. Its download link (files/syllabus-class9-2026-27.pdf) returned HTTP 404 on 18-12-2026 and again on 19-12-2026, so the page is linked instead of the PDF.",
+  "checked": "2026-12-19"
  },
  {
   "type": "syllabus",
@@ -289,7 +289,7 @@
   "demo": false,
   "url": "https://jkbose.jk.gov.in/files/Syllabi%2010th.pdf",
   "note": "Board page gives the session as '2025-26 (WZ) and 2026-27 (SZ)'.",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "syllabus",
@@ -304,7 +304,7 @@
   "demo": false,
   "url": "https://jkbose.jk.gov.in/files/Syllabi%2011th.pdf",
   "note": "Board page gives the session as '2025-26 (WZ) and 2026-27 (SZ)'.",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "syllabus",
@@ -319,7 +319,7 @@
   "demo": false,
   "url": "https://jkbose.jk.gov.in/files/Syllabi%2012th.pdf",
   "note": "Board page gives the session as '2025-26 (WZ) and 2026-27 (SZ)'.",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "dates",
@@ -333,7 +333,7 @@
   "updated": "2026-09-16",
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/Class%2010th%20dt16-09-2026.pdf",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "dates",
@@ -347,7 +347,7 @@
   "updated": "2026-09-16",
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/Class%2011th%20dt16-09-2026.pdf",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "dates",
@@ -361,7 +361,7 @@
   "updated": "2026-09-16",
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/Class%2012th%20dt16-09-2026.pdf",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "dates",
@@ -376,7 +376,7 @@
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/10thdatesheet.pdf",
   "note": "Title is quoted as published (including the board's 'Kahmir' spelling). Date taken from the PDF's Last-Modified header on the board server; the title carries no date.",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "dates",
@@ -391,7 +391,7 @@
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/Class%2011th%20datesheet.pdf",
   "note": "Date taken from the PDF's Last-Modified header on the board server; the title carries no date.",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "dates",
@@ -406,7 +406,7 @@
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/Class%2012thdatesheet.pdf",
   "note": "Date taken from the PDF's Last-Modified header on the board server; the title carries no date.",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "results",
@@ -420,7 +420,7 @@
   "updated": "2026-12-12",
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/press%20release%20dt%2012-12-2026.pdf",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "results",
@@ -434,7 +434,7 @@
   "updated": "2026-11-12",
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/Result%20noti%20no%2013%20HSP%20II%20ANN%20REG%202026.pdf",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "results",
@@ -448,7 +448,7 @@
   "updated": "2026-12-09",
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/resultnotificationo08dt-09-12-2026.pdf",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "notices",
@@ -462,7 +462,7 @@
   "updated": "2026-12-16",
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/Eligibilitydt16-12-2026.pdf",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "notices",
@@ -476,7 +476,7 @@
   "updated": "2026-12-14",
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/extension%20schedule%20dt%2014-12-2026.pdf",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "notices",
@@ -490,7 +490,7 @@
   "updated": "2026-12-14",
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/extension%20schedule%20dt%2014-12-2026.pdf",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "scholarships",
@@ -505,7 +505,7 @@
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/Extension%20Notification%20NMMS%20dt%2012-12-2026.pdf",
   "note": "Date taken from the file name and the PDF's Last-Modified header (12-12-2026); the title carries no date.",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "scholarships",
@@ -519,7 +519,7 @@
   "updated": "2026-12-02",
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/Scholarship%20PMUSP%20CSS%20Notification%202026.pdf",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
  },
  {
   "type": "scholarships",
@@ -534,6 +534,96 @@
   "demo": false,
   "url": "https://jkbose.jk.gov.in/pdf/PMUSP%20CSSS%20%20Top%2020%20Percentile%202026%20Combined.pdf",
   "note": "Date taken from the PDF's Last-Modified header on the board server; the title carries no date.",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19"
+ },
+ {
+  "type": "notices",
+  "cls": 10,
+  "subject": "",
+  "year": null,
+  "title": "Inviting applications for obtaining Photostat copies/applying for re-evaluation for SSE (Class 10th) Ann. Reg. 2026 (Oct.-Nov. session) for KD./WZ areas of JD and UT of Ladakh.",
+  "source": "JKBOSE website",
+  "id": "jkbose-not-4",
+  "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+  "updated": "2026-12-18",
+  "demo": false,
+  "url": "https://jkbose.jk.gov.in/pdf/notification%20dt%2018-12-2026.pdf",
+  "checked": "2026-12-19",
+  "note": "Upload date 18-12-2026 taken from the PDF's Last-Modified header; the title carries no date."
+ },
+ {
+  "type": "notices",
+  "cls": null,
+  "subject": "",
+  "year": null,
+  "title": "Minor Correction Order No: 18-B FMCC of (Cert-KD) 2026, Dated 14-12-2026",
+  "source": "JKBOSE website",
+  "id": "jkbose-not-5",
+  "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+  "updated": "2026-12-17",
+  "demo": false,
+  "url": "https://jkbose.jk.gov.in/pdf/Minor%20Correction%20Order%20No%2018%20Dated%2014-12-2026.pdf",
+  "checked": "2026-12-19",
+  "note": "Upload date 17-12-2026 taken from the PDF's Last-Modified header; the title's own date is 14-12-2026."
+ },
+ {
+  "type": "notices",
+  "cls": null,
+  "subject": "",
+  "year": "2025-26",
+  "title": "Circular regarding Migration of Class 10th and 12th Candidates from Vocational Instiutions to Non-Vocational Institutions during academic session 2025-26 and decision thereof",
+  "source": "JKBOSE website",
+  "id": "jkbose-not-6",
+  "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+  "updated": "2026-12-16",
+  "demo": false,
+  "url": "https://jkbose.jk.gov.in/pdf/Circular%20regarding%20Vocational.pdf",
+  "checked": "2026-12-19",
+  "note": "Upload date 16-12-2026 taken from the PDF's Last-Modified header; the title carries no date."
+ },
+ {
+  "type": "results",
+  "cls": 10,
+  "subject": "",
+  "year": null,
+  "title": "Re Evaluation Notification No. 90 of Secondary School Class 10th Bi-Annual 2026 Examination Kashmir Division including District Kargil",
+  "source": "JKBOSE website",
+  "id": "jkbose-res-10-2",
+  "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+  "updated": "2026-12-16",
+  "demo": false,
+  "url": "https://jkbose.jk.gov.in/pdf/KASHMIR-10TH-BI-AN-2026-REVL-GAZETTE.pdf",
+  "checked": "2026-12-19",
+  "note": "Upload date 16-12-2026 taken from the PDF's Last-Modified header."
+ },
+ {
+  "type": "results",
+  "cls": 11,
+  "subject": "",
+  "year": null,
+  "title": "Re Evaluation Notification No. 90 of Higher Secondary Part-I (Class 11th) Bi-Annual 2026 Examination of Kashmir Division including District Kargil",
+  "source": "JKBOSE website",
+  "id": "jkbose-res-11-1",
+  "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+  "updated": "2026-12-16",
+  "demo": false,
+  "url": "https://jkbose.jk.gov.in/pdf/KASHMIR-11TH-BI-AN-2026-REVL-GAZETTE.pdf",
+  "checked": "2026-12-19",
+  "note": "Upload date 16-12-2026 taken from the PDF's Last-Modified header."
+ },
+ {
+  "type": "results",
+  "cls": 12,
+  "subject": "",
+  "year": null,
+  "title": "Re Evaluation Notification No. 90 of Higher Secondary Part-II (Class 12th) Bi-Annual 2026 Examination of Kashmir Division including District Kargil",
+  "source": "JKBOSE website",
+  "id": "jkbose-res-12-3",
+  "status": "OFFICIAL_NOT_FULLY_VERIFIED",
+  "updated": "2026-12-16",
+  "demo": false,
+  "url": "https://jkbose.jk.gov.in/pdf/KASHMIR-12TH-BI-AN-2026-REVL-GAZETTE.pdf",
+  "checked": "2026-12-19",
+  "note": "Upload date 16-12-2026 taken from the PDF's Last-Modified header."
  }
 ]
